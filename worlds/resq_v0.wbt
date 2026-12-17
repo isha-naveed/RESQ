@@ -1,0 +1,2577 @@
+#VRML_SIM R2025a utf8
+
+WorldInfo {
+  title "RESQ - earthquake-damaged building"
+  basicTimeStep 32
+  coordinateSystem "ENU"
+}
+Viewpoint {
+  orientation 1 0 0 0.9
+  position 10.00 -11.00 14
+}
+Background {
+  skyColor [ 0.03 0.04 0.07 ]
+}
+
+Fog {
+  color 0.20 0.17 0.15
+  fogType "EXPONENTIAL"
+  visibilityRange 45
+}
+
+DirectionalLight {
+  ambientIntensity 0.45
+  direction -0.35 -0.45 -1
+  intensity 0.9
+  castShadows FALSE
+}
+
+Solid {
+  translation 10.000 6.000 -0.050
+  rotation 0.0000 0.0000 1.0000 0.0000
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 0.300 0.300 0.320 roughness 1.0 metalness 0 }
+      geometry Box { size 20.000 12.000 0.100 }
+    }
+  ]
+  name "floor"
+  boundingObject Box { size 20.000 12.000 0.100 }
+}
+
+Solid {
+  translation 10.000 0.250 1.200
+  rotation 0.0000 0.0000 1.0000 0.0000
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 0.463 0.463 0.493 roughness 0.95 metalness 0 }
+      geometry Box { size 20.000 0.500 2.400 }
+    }
+  ]
+  name "wall_0"
+  boundingObject Box { size 20.000 0.500 2.400 }
+}
+
+Solid {
+  translation 0.250 6.250 1.200
+  rotation 0.0000 0.0000 1.0000 0.0000
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 0.535 0.535 0.565 roughness 0.95 metalness 0 }
+      geometry Box { size 0.500 11.500 2.400 }
+    }
+  ]
+  name "wall_1"
+  boundingObject Box { size 0.500 11.500 2.400 }
+}
+
+Solid {
+  translation 6.750 1.500 1.200
+  rotation 0.0000 0.0000 1.0000 0.0000
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 0.526 0.526 0.556 roughness 0.95 metalness 0 }
+      geometry Box { size 0.500 2.000 2.400 }
+    }
+  ]
+  name "wall_2"
+  boundingObject Box { size 0.500 2.000 2.400 }
+}
+
+Solid {
+  translation 13.250 1.750 1.200
+  rotation 0.0000 0.0000 1.0000 0.0000
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 0.476 0.476 0.506 roughness 0.95 metalness 0 }
+      geometry Box { size 0.500 2.500 2.400 }
+    }
+  ]
+  name "wall_3"
+  boundingObject Box { size 0.500 2.500 2.400 }
+}
+
+Solid {
+  translation 19.750 6.250 1.200
+  rotation 0.0000 0.0000 1.0000 0.0000
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 0.500 0.500 0.530 roughness 0.95 metalness 0 }
+      geometry Box { size 0.500 11.500 2.400 }
+    }
+  ]
+  name "wall_4"
+  boundingObject Box { size 0.500 11.500 2.400 }
+}
+
+Solid {
+  translation 6.750 4.500 1.200
+  rotation 0.0000 0.0000 1.0000 0.0000
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 0.495 0.495 0.525 roughness 0.95 metalness 0 }
+      geometry Box { size 0.500 2.000 2.400 }
+    }
+  ]
+  name "wall_5"
+  boundingObject Box { size 0.500 2.000 2.400 }
+}
+
+Solid {
+  translation 13.250 4.750 1.200
+  rotation 0.0000 0.0000 1.0000 0.0000
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 0.515 0.515 0.545 roughness 0.95 metalness 0 }
+      geometry Box { size 0.500 1.500 2.400 }
+    }
+  ]
+  name "wall_6"
+  boundingObject Box { size 0.500 1.500 2.400 }
+}
+
+Solid {
+  translation 1.500 5.250 1.200
+  rotation 0.0000 0.0000 1.0000 0.0000
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 0.529 0.529 0.559 roughness 0.95 metalness 0 }
+      geometry Box { size 2.000 0.500 2.400 }
+    }
+  ]
+  name "wall_7"
+  boundingObject Box { size 2.000 0.500 2.400 }
+}
+
+Solid {
+  translation 5.000 5.250 1.200
+  rotation 0.0000 0.0000 1.0000 0.0000
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 0.459 0.459 0.489 roughness 0.95 metalness 0 }
+      geometry Box { size 3.000 0.500 2.400 }
+    }
+  ]
+  name "wall_8"
+  boundingObject Box { size 3.000 0.500 2.400 }
+}
+
+Solid {
+  translation 8.250 5.250 1.200
+  rotation 0.0000 0.0000 1.0000 0.0000
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 0.453 0.453 0.483 roughness 0.95 metalness 0 }
+      geometry Box { size 2.500 0.500 2.400 }
+    }
+  ]
+  name "wall_9"
+  boundingObject Box { size 2.500 0.500 2.400 }
+}
+
+Solid {
+  translation 11.750 5.250 1.200
+  rotation 0.0000 0.0000 1.0000 0.0000
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 0.534 0.534 0.564 roughness 0.95 metalness 0 }
+      geometry Box { size 2.500 0.500 2.400 }
+    }
+  ]
+  name "wall_10"
+  boundingObject Box { size 2.500 0.500 2.400 }
+}
+
+Solid {
+  translation 14.750 5.250 1.200
+  rotation 0.0000 0.0000 1.0000 0.0000
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 0.493 0.493 0.523 roughness 0.95 metalness 0 }
+      geometry Box { size 2.500 0.500 2.400 }
+    }
+  ]
+  name "wall_11"
+  boundingObject Box { size 2.500 0.500 2.400 }
+}
+
+Solid {
+  translation 18.250 5.250 1.200
+  rotation 0.0000 0.0000 1.0000 0.0000
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 0.526 0.526 0.556 roughness 0.95 metalness 0 }
+      geometry Box { size 2.500 0.500 2.400 }
+    }
+  ]
+  name "wall_12"
+  boundingObject Box { size 2.500 0.500 2.400 }
+}
+
+Solid {
+  translation 1.500 7.250 1.200
+  rotation 0.0000 0.0000 1.0000 0.0000
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 0.450 0.450 0.480 roughness 0.95 metalness 0 }
+      geometry Box { size 2.000 0.500 2.400 }
+    }
+  ]
+  name "wall_13"
+  boundingObject Box { size 2.000 0.500 2.400 }
+}
+
+Solid {
+  translation 6.500 7.250 1.200
+  rotation 0.0000 0.0000 1.0000 0.0000
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 0.495 0.495 0.525 roughness 0.95 metalness 0 }
+      geometry Box { size 6.000 0.500 2.400 }
+    }
+  ]
+  name "wall_14"
+  boundingObject Box { size 6.000 0.500 2.400 }
+}
+
+Solid {
+  translation 13.250 7.250 1.200
+  rotation 0.0000 0.0000 1.0000 0.0000
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 0.522 0.522 0.552 roughness 0.95 metalness 0 }
+      geometry Box { size 5.500 0.500 2.400 }
+    }
+  ]
+  name "wall_15"
+  boundingObject Box { size 5.500 0.500 2.400 }
+}
+
+Solid {
+  translation 18.250 7.250 1.200
+  rotation 0.0000 0.0000 1.0000 0.0000
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 0.473 0.473 0.503 roughness 0.95 metalness 0 }
+      geometry Box { size 2.500 0.500 2.400 }
+    }
+  ]
+  name "wall_16"
+  boundingObject Box { size 2.500 0.500 2.400 }
+}
+
+Solid {
+  translation 6.750 7.750 1.200
+  rotation 0.0000 0.0000 1.0000 0.0000
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 0.545 0.545 0.575 roughness 0.95 metalness 0 }
+      geometry Box { size 0.500 0.500 2.400 }
+    }
+  ]
+  name "wall_17"
+  boundingObject Box { size 0.500 0.500 2.400 }
+}
+
+Solid {
+  translation 13.250 8.500 1.200
+  rotation 0.0000 0.0000 1.0000 0.0000
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 0.540 0.540 0.570 roughness 0.95 metalness 0 }
+      geometry Box { size 0.500 2.000 2.400 }
+    }
+  ]
+  name "wall_18"
+  boundingObject Box { size 0.500 2.000 2.400 }
+}
+
+Solid {
+  translation 6.750 10.500 1.200
+  rotation 0.0000 0.0000 1.0000 0.0000
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 0.453 0.453 0.483 roughness 0.95 metalness 0 }
+      geometry Box { size 0.500 3.000 2.400 }
+    }
+  ]
+  name "wall_19"
+  boundingObject Box { size 0.500 3.000 2.400 }
+}
+
+Solid {
+  translation 13.250 11.000 1.200
+  rotation 0.0000 0.0000 1.0000 0.0000
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 0.453 0.453 0.483 roughness 0.95 metalness 0 }
+      geometry Box { size 0.500 2.000 2.400 }
+    }
+  ]
+  name "wall_20"
+  boundingObject Box { size 0.500 2.000 2.400 }
+}
+
+Solid {
+  translation 3.500 11.750 1.200
+  rotation 0.0000 0.0000 1.0000 0.0000
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 0.504 0.504 0.534 roughness 0.95 metalness 0 }
+      geometry Box { size 6.000 0.500 2.400 }
+    }
+  ]
+  name "wall_21"
+  boundingObject Box { size 6.000 0.500 2.400 }
+}
+
+Solid {
+  translation 10.000 11.750 1.200
+  rotation 0.0000 0.0000 1.0000 0.0000
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 0.544 0.544 0.574 roughness 0.95 metalness 0 }
+      geometry Box { size 6.000 0.500 2.400 }
+    }
+  ]
+  name "wall_22"
+  boundingObject Box { size 6.000 0.500 2.400 }
+}
+
+Solid {
+  translation 16.500 11.750 1.200
+  rotation 0.0000 0.0000 1.0000 0.0000
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 0.488 0.488 0.518 roughness 0.95 metalness 0 }
+      geometry Box { size 6.000 0.500 2.400 }
+    }
+  ]
+  name "wall_23"
+  boundingObject Box { size 6.000 0.500 2.400 }
+}
+
+Solid {
+  translation 16.250 1.250 0.200
+  rotation 0.0000 0.0000 1.0000 0.0000
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 0.360 0.300 0.260 roughness 0.95 metalness 0 }
+      geometry Box { size 0.490 0.490 0.400 }
+    }
+  ]
+  name "rubble_0_base"
+  boundingObject Box { size 0.490 0.490 0.400 }
+}
+
+Solid {
+  translation 16.319 1.364 0.511
+  rotation 0.0689 -0.2010 0.9772 2.1264
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 0.447 0.425 0.403 roughness 0.95 metalness 0 }
+      geometry Box { size 0.373 0.317 0.282 }
+    }
+  ]
+  name "rubble_0_0"
+  boundingObject Box { size 0.373 0.317 0.282 }
+}
+
+Solid {
+  translation 16.358 1.360 0.497
+  rotation -0.4652 0.1504 0.8723 2.2734
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 0.345 0.328 0.311 roughness 0.95 metalness 0 }
+      geometry Box { size 0.369 0.363 0.254 }
+    }
+  ]
+  name "rubble_0_1"
+  boundingObject Box { size 0.369 0.363 0.254 }
+}
+
+Solid {
+  translation 16.250 1.371 0.567
+  rotation 0.0090 0.4798 0.8773 0.5964
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 0.343 0.325 0.308 roughness 0.95 metalness 0 }
+      geometry Box { size 0.321 0.356 0.393 }
+    }
+  ]
+  name "rubble_0_2"
+  boundingObject Box { size 0.321 0.356 0.393 }
+}
+
+Solid {
+  translation 16.750 1.250 0.200
+  rotation 0.0000 0.0000 1.0000 0.0000
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 0.360 0.300 0.260 roughness 0.95 metalness 0 }
+      geometry Box { size 0.490 0.490 0.400 }
+    }
+  ]
+  name "rubble_1_base"
+  boundingObject Box { size 0.490 0.490 0.400 }
+}
+
+Solid {
+  translation 16.629 1.183 0.519
+  rotation 0.3666 -0.1056 0.9244 0.5435
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 0.401 0.381 0.361 roughness 0.95 metalness 0 }
+      geometry Box { size 0.345 0.266 0.297 }
+    }
+  ]
+  name "rubble_1_0"
+  boundingObject Box { size 0.345 0.266 0.297 }
+}
+
+Solid {
+  translation 16.734 1.252 0.492
+  rotation 0.3479 0.0262 0.9372 1.2354
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 0.388 0.368 0.349 roughness 0.95 metalness 0 }
+      geometry Box { size 0.312 0.305 0.244 }
+    }
+  ]
+  name "rubble_1_1"
+  boundingObject Box { size 0.312 0.305 0.244 }
+}
+
+Solid {
+  translation 16.876 1.274 0.533
+  rotation -0.1288 -0.3990 0.9078 1.5778
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 0.496 0.471 0.446 roughness 0.95 metalness 0 }
+      geometry Box { size 0.157 0.160 0.326 }
+    }
+  ]
+  name "rubble_1_2"
+  boundingObject Box { size 0.157 0.160 0.326 }
+}
+
+Solid {
+  translation 16.680 1.254 0.553
+  rotation 0.5145 0.0885 0.8529 1.4424
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 0.339 0.322 0.305 roughness 0.95 metalness 0 }
+      geometry Box { size 0.327 0.274 0.365 }
+    }
+  ]
+  name "rubble_1_3"
+  boundingObject Box { size 0.327 0.274 0.365 }
+}
+
+Solid {
+  translation 16.250 1.750 0.200
+  rotation 0.0000 0.0000 1.0000 0.0000
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 0.360 0.300 0.260 roughness 0.95 metalness 0 }
+      geometry Box { size 0.490 0.490 0.400 }
+    }
+  ]
+  name "rubble_2_base"
+  boundingObject Box { size 0.490 0.490 0.400 }
+}
+
+Solid {
+  translation 16.343 1.868 0.493
+  rotation 0.5046 0.0144 0.8632 0.4060
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 0.451 0.428 0.406 roughness 0.95 metalness 0 }
+      geometry Box { size 0.290 0.318 0.246 }
+    }
+  ]
+  name "rubble_2_0"
+  boundingObject Box { size 0.290 0.318 0.246 }
+}
+
+Solid {
+  translation 16.215 1.764 0.505
+  rotation 0.5044 -0.0990 0.8578 2.5552
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 0.371 0.353 0.334 roughness 0.95 metalness 0 }
+      geometry Box { size 0.197 0.368 0.270 }
+    }
+  ]
+  name "rubble_2_1"
+  boundingObject Box { size 0.197 0.368 0.270 }
+}
+
+Solid {
+  translation 16.206 1.776 0.543
+  rotation 0.3711 0.1649 0.9138 1.7303
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 0.320 0.304 0.288 roughness 0.95 metalness 0 }
+      geometry Box { size 0.150 0.274 0.347 }
+    }
+  ]
+  name "rubble_2_2"
+  boundingObject Box { size 0.150 0.274 0.347 }
+}
+
+Solid {
+  translation 16.362 1.628 0.551
+  rotation 0.4566 -0.4422 0.7720 2.7271
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 0.380 0.361 0.342 roughness 0.95 metalness 0 }
+      geometry Box { size 0.171 0.277 0.363 }
+    }
+  ]
+  name "rubble_2_3"
+  boundingObject Box { size 0.171 0.277 0.363 }
+}
+
+Solid {
+  translation 16.327 1.668 0.479
+  rotation -0.2477 -0.3927 0.8857 0.8018
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 0.489 0.465 0.440 roughness 0.95 metalness 0 }
+      geometry Box { size 0.323 0.215 0.217 }
+    }
+  ]
+  name "rubble_2_4"
+  boundingObject Box { size 0.323 0.215 0.217 }
+}
+
+Solid {
+  translation 16.750 1.750 0.200
+  rotation 0.0000 0.0000 1.0000 0.0000
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 0.360 0.300 0.260 roughness 0.95 metalness 0 }
+      geometry Box { size 0.490 0.490 0.400 }
+    }
+  ]
+  name "rubble_3_base"
+  boundingObject Box { size 0.490 0.490 0.400 }
+}
+
+Solid {
+  translation 16.704 1.743 0.502
+  rotation -0.5318 -0.1267 0.8373 1.3224
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 0.321 0.305 0.289 roughness 0.95 metalness 0 }
+      geometry Box { size 0.213 0.314 0.264 }
+    }
+  ]
+  name "rubble_3_0"
+  boundingObject Box { size 0.213 0.314 0.264 }
+}
+
+Solid {
+  translation 16.674 1.777 0.509
+  rotation 0.3356 -0.5072 0.7938 0.0561
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 0.312 0.297 0.281 roughness 0.95 metalness 0 }
+      geometry Box { size 0.175 0.357 0.278 }
+    }
+  ]
+  name "rubble_3_1"
+  boundingObject Box { size 0.175 0.357 0.278 }
+}
+
+Solid {
+  translation 16.796 1.762 0.533
+  rotation -0.3001 0.5108 0.8056 2.5064
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 0.394 0.374 0.354 roughness 0.95 metalness 0 }
+      geometry Box { size 0.315 0.187 0.326 }
+    }
+  ]
+  name "rubble_3_2"
+  boundingObject Box { size 0.315 0.187 0.326 }
+}
+
+Solid {
+  translation 16.770 1.704 0.494
+  rotation 0.1488 -0.5014 0.8523 0.9381
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 0.493 0.468 0.444 roughness 0.95 metalness 0 }
+      geometry Box { size 0.201 0.299 0.249 }
+    }
+  ]
+  name "rubble_3_3"
+  boundingObject Box { size 0.201 0.299 0.249 }
+}
+
+Solid {
+  translation 16.701 1.864 0.552
+  rotation 0.3075 -0.1057 0.9457 0.7928
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 0.282 0.268 0.254 roughness 0.95 metalness 0 }
+      geometry Box { size 0.351 0.220 0.365 }
+    }
+  ]
+  name "rubble_3_4"
+  boundingObject Box { size 0.351 0.220 0.365 }
+}
+
+Solid {
+  translation 3.750 2.750 0.200
+  rotation 0.0000 0.0000 1.0000 0.0000
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 0.360 0.300 0.260 roughness 0.95 metalness 0 }
+      geometry Box { size 0.490 0.490 0.400 }
+    }
+  ]
+  name "rubble_4_base"
+  boundingObject Box { size 0.490 0.490 0.400 }
+}
+
+Solid {
+  translation 3.740 2.835 0.558
+  rotation 0.4194 0.3175 0.8504 1.9571
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 0.288 0.274 0.259 roughness 0.95 metalness 0 }
+      geometry Box { size 0.286 0.200 0.375 }
+    }
+  ]
+  name "rubble_4_0"
+  boundingObject Box { size 0.286 0.200 0.375 }
+}
+
+Solid {
+  translation 3.853 2.774 0.517
+  rotation -0.0088 0.5042 0.8635 1.2254
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 0.391 0.371 0.352 roughness 0.95 metalness 0 }
+      geometry Box { size 0.196 0.173 0.293 }
+    }
+  ]
+  name "rubble_4_1"
+  boundingObject Box { size 0.196 0.173 0.293 }
+}
+
+Solid {
+  translation 3.693 2.661 0.495
+  rotation 0.4030 0.3507 0.8453 1.7698
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 0.310 0.294 0.279 roughness 0.95 metalness 0 }
+      geometry Box { size 0.154 0.291 0.251 }
+    }
+  ]
+  name "rubble_4_2"
+  boundingObject Box { size 0.154 0.291 0.251 }
+}
+
+Solid {
+  translation 14.750 3.750 0.200
+  rotation 0.0000 0.0000 1.0000 0.0000
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 0.360 0.300 0.260 roughness 0.95 metalness 0 }
+      geometry Box { size 0.490 0.490 0.400 }
+    }
+  ]
+  name "rubble_5_base"
+  boundingObject Box { size 0.490 0.490 0.400 }
+}
+
+Solid {
+  translation 14.862 3.709 0.550
+  rotation 0.4434 0.2170 0.8697 1.5221
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 0.497 0.472 0.447 roughness 0.95 metalness 0 }
+      geometry Box { size 0.199 0.305 0.359 }
+    }
+  ]
+  name "rubble_5_0"
+  boundingObject Box { size 0.199 0.305 0.359 }
+}
+
+Solid {
+  translation 14.664 3.857 0.456
+  rotation -0.3402 0.3071 0.8888 1.8856
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 0.465 0.442 0.419 roughness 0.95 metalness 0 }
+      geometry Box { size 0.204 0.317 0.171 }
+    }
+  ]
+  name "rubble_5_1"
+  boundingObject Box { size 0.204 0.317 0.171 }
+}
+
+Solid {
+  translation 14.846 3.777 0.481
+  rotation 0.4739 0.4040 0.7824 0.4252
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 0.401 0.381 0.361 roughness 0.95 metalness 0 }
+      geometry Box { size 0.235 0.228 0.223 }
+    }
+  ]
+  name "rubble_5_2"
+  boundingObject Box { size 0.235 0.228 0.223 }
+}
+
+Solid {
+  translation 14.845 3.825 0.454
+  rotation 0.3938 -0.1907 0.8992 1.9327
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 0.452 0.429 0.407 roughness 0.95 metalness 0 }
+      geometry Box { size 0.174 0.159 0.168 }
+    }
+  ]
+  name "rubble_5_3"
+  boundingObject Box { size 0.174 0.159 0.168 }
+}
+
+Solid {
+  translation 15.250 3.750 0.200
+  rotation 0.0000 0.0000 1.0000 0.0000
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 0.360 0.300 0.260 roughness 0.95 metalness 0 }
+      geometry Box { size 0.490 0.490 0.400 }
+    }
+  ]
+  name "rubble_6_base"
+  boundingObject Box { size 0.490 0.490 0.400 }
+}
+
+Solid {
+  translation 15.368 3.715 0.516
+  rotation -0.2627 0.0441 0.9639 0.3591
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 0.477 0.453 0.430 roughness 0.95 metalness 0 }
+      geometry Box { size 0.168 0.277 0.291 }
+    }
+  ]
+  name "rubble_6_0"
+  boundingObject Box { size 0.168 0.277 0.291 }
+}
+
+Solid {
+  translation 15.280 3.624 0.482
+  rotation -0.1051 0.3965 0.9120 2.4815
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 0.321 0.305 0.289 roughness 0.95 metalness 0 }
+      geometry Box { size 0.175 0.161 0.224 }
+    }
+  ]
+  name "rubble_6_1"
+  boundingObject Box { size 0.175 0.161 0.224 }
+}
+
+Solid {
+  translation 15.237 3.797 0.465
+  rotation -0.3818 0.3863 0.8397 1.3669
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 0.492 0.468 0.443 roughness 0.95 metalness 0 }
+      geometry Box { size 0.331 0.285 0.191 }
+    }
+  ]
+  name "rubble_6_2"
+  boundingObject Box { size 0.331 0.285 0.191 }
+}
+
+Solid {
+  translation 15.263 3.805 0.547
+  rotation -0.2246 -0.3539 0.9079 0.9972
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 0.286 0.272 0.257 roughness 0.95 metalness 0 }
+      geometry Box { size 0.335 0.275 0.355 }
+    }
+  ]
+  name "rubble_6_3"
+  boundingObject Box { size 0.335 0.275 0.355 }
+}
+
+Solid {
+  translation 15.250 4.250 0.200
+  rotation 0.0000 0.0000 1.0000 0.0000
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 0.360 0.300 0.260 roughness 0.95 metalness 0 }
+      geometry Box { size 0.490 0.490 0.400 }
+    }
+  ]
+  name "rubble_7_base"
+  boundingObject Box { size 0.490 0.490 0.400 }
+}
+
+Solid {
+  translation 15.224 4.137 0.494
+  rotation -0.2346 0.1303 0.9633 1.4321
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 0.335 0.318 0.302 roughness 0.95 metalness 0 }
+      geometry Box { size 0.317 0.224 0.248 }
+    }
+  ]
+  name "rubble_7_0"
+  boundingObject Box { size 0.317 0.224 0.248 }
+}
+
+Solid {
+  translation 15.346 4.242 0.556
+  rotation -0.1744 -0.3831 0.9071 0.6529
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 0.324 0.308 0.291 roughness 0.95 metalness 0 }
+      geometry Box { size 0.331 0.329 0.373 }
+    }
+  ]
+  name "rubble_7_1"
+  boundingObject Box { size 0.331 0.329 0.373 }
+}
+
+Solid {
+  translation 15.316 4.144 0.456
+  rotation 0.0965 -0.2091 0.9731 0.7145
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 0.493 0.468 0.443 roughness 0.95 metalness 0 }
+      geometry Box { size 0.233 0.339 0.172 }
+    }
+  ]
+  name "rubble_7_2"
+  boundingObject Box { size 0.233 0.339 0.172 }
+}
+
+Solid {
+  translation 15.271 4.360 0.544
+  rotation -0.2866 -0.4500 0.8458 1.9207
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 0.458 0.435 0.412 roughness 0.95 metalness 0 }
+      geometry Box { size 0.159 0.193 0.348 }
+    }
+  ]
+  name "rubble_7_3"
+  boundingObject Box { size 0.159 0.193 0.348 }
+}
+
+Solid {
+  translation 4.750 6.750 0.200
+  rotation 0.0000 0.0000 1.0000 0.0000
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 0.360 0.300 0.260 roughness 0.95 metalness 0 }
+      geometry Box { size 0.490 0.490 0.400 }
+    }
+  ]
+  name "rubble_8_base"
+  boundingObject Box { size 0.490 0.490 0.400 }
+}
+
+Solid {
+  translation 4.639 6.763 0.475
+  rotation -0.4456 -0.4413 0.7789 1.9961
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 0.344 0.327 0.310 roughness 0.95 metalness 0 }
+      geometry Box { size 0.206 0.155 0.211 }
+    }
+  ]
+  name "rubble_8_0"
+  boundingObject Box { size 0.206 0.155 0.211 }
+}
+
+Solid {
+  translation 4.660 6.750 0.553
+  rotation 0.3241 -0.4646 0.8240 2.9821
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 0.318 0.302 0.286 roughness 0.95 metalness 0 }
+      geometry Box { size 0.332 0.263 0.366 }
+    }
+  ]
+  name "rubble_8_1"
+  boundingObject Box { size 0.332 0.263 0.366 }
+}
+
+Solid {
+  translation 4.703 6.648 0.548
+  rotation 0.0167 0.4880 0.8727 0.9220
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 0.477 0.453 0.429 roughness 0.95 metalness 0 }
+      geometry Box { size 0.329 0.377 0.355 }
+    }
+  ]
+  name "rubble_8_2"
+  boundingObject Box { size 0.329 0.377 0.355 }
+}
+
+Solid {
+  translation 5.250 6.750 0.200
+  rotation 0.0000 0.0000 1.0000 0.0000
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 0.360 0.300 0.260 roughness 0.95 metalness 0 }
+      geometry Box { size 0.490 0.490 0.400 }
+    }
+  ]
+  name "rubble_9_base"
+  boundingObject Box { size 0.490 0.490 0.400 }
+}
+
+Solid {
+  translation 5.333 6.782 0.542
+  rotation 0.2232 0.0686 0.9723 2.9640
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 0.497 0.472 0.447 roughness 0.95 metalness 0 }
+      geometry Box { size 0.275 0.316 0.345 }
+    }
+  ]
+  name "rubble_9_0"
+  boundingObject Box { size 0.275 0.316 0.345 }
+}
+
+Solid {
+  translation 5.133 6.844 0.512
+  rotation -0.3013 0.3312 0.8942 2.1428
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 0.378 0.359 0.340 roughness 0.95 metalness 0 }
+      geometry Box { size 0.197 0.219 0.284 }
+    }
+  ]
+  name "rubble_9_1"
+  boundingObject Box { size 0.197 0.219 0.284 }
+}
+
+Solid {
+  translation 5.260 6.623 0.500
+  rotation 0.3799 -0.3711 0.8473 1.5261
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 0.454 0.432 0.409 roughness 0.95 metalness 0 }
+      geometry Box { size 0.249 0.208 0.260 }
+    }
+  ]
+  name "rubble_9_2"
+  boundingObject Box { size 0.249 0.208 0.260 }
+}
+
+Solid {
+  translation 14.750 6.750 0.200
+  rotation 0.0000 0.0000 1.0000 0.0000
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 0.360 0.300 0.260 roughness 0.95 metalness 0 }
+      geometry Box { size 0.490 0.490 0.400 }
+    }
+  ]
+  name "rubble_10_base"
+  boundingObject Box { size 0.490 0.490 0.400 }
+}
+
+Solid {
+  translation 14.771 6.774 0.531
+  rotation -0.3755 0.5020 0.7791 0.8700
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 0.404 0.384 0.364 roughness 0.95 metalness 0 }
+      geometry Box { size 0.375 0.154 0.323 }
+    }
+  ]
+  name "rubble_10_0"
+  boundingObject Box { size 0.375 0.154 0.323 }
+}
+
+Solid {
+  translation 14.666 6.702 0.506
+  rotation 0.4157 0.4447 0.7933 2.9220
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 0.421 0.400 0.379 roughness 0.95 metalness 0 }
+      geometry Box { size 0.190 0.171 0.271 }
+    }
+  ]
+  name "rubble_10_1"
+  boundingObject Box { size 0.190 0.171 0.271 }
+}
+
+Solid {
+  translation 14.869 6.805 0.531
+  rotation -0.2102 0.1435 0.9671 2.2878
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 0.424 0.403 0.381 roughness 0.95 metalness 0 }
+      geometry Box { size 0.202 0.222 0.322 }
+    }
+  ]
+  name "rubble_10_2"
+  boundingObject Box { size 0.202 0.222 0.322 }
+}
+
+Solid {
+  translation 14.818 6.788 0.560
+  rotation -0.1724 0.0153 0.9849 2.4896
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 0.325 0.309 0.292 roughness 0.95 metalness 0 }
+      geometry Box { size 0.374 0.200 0.380 }
+    }
+  ]
+  name "rubble_10_3"
+  boundingObject Box { size 0.374 0.200 0.380 }
+}
+
+Solid {
+  translation 15.250 6.750 0.200
+  rotation 0.0000 0.0000 1.0000 0.0000
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 0.360 0.300 0.260 roughness 0.95 metalness 0 }
+      geometry Box { size 0.490 0.490 0.400 }
+    }
+  ]
+  name "rubble_11_base"
+  boundingObject Box { size 0.490 0.490 0.400 }
+}
+
+Solid {
+  translation 15.302 6.811 0.491
+  rotation 0.1132 0.4263 0.8975 2.8168
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 0.491 0.467 0.442 roughness 0.95 metalness 0 }
+      geometry Box { size 0.309 0.345 0.243 }
+    }
+  ]
+  name "rubble_11_0"
+  boundingObject Box { size 0.309 0.345 0.243 }
+}
+
+Solid {
+  translation 15.177 6.768 0.476
+  rotation 0.2830 -0.4917 0.8235 2.1414
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 0.438 0.416 0.394 roughness 0.95 metalness 0 }
+      geometry Box { size 0.281 0.191 0.213 }
+    }
+  ]
+  name "rubble_11_1"
+  boundingObject Box { size 0.281 0.191 0.213 }
+}
+
+Solid {
+  translation 15.310 6.631 0.466
+  rotation 0.5104 0.3266 0.7955 1.9743
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 0.339 0.322 0.305 roughness 0.95 metalness 0 }
+      geometry Box { size 0.230 0.268 0.191 }
+    }
+  ]
+  name "rubble_11_2"
+  boundingObject Box { size 0.230 0.268 0.191 }
+}
+
+Solid {
+  translation 15.322 6.839 0.462
+  rotation 0.2015 0.2529 0.9463 1.3982
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 0.483 0.459 0.435 roughness 0.95 metalness 0 }
+      geometry Box { size 0.360 0.371 0.185 }
+    }
+  ]
+  name "rubble_11_3"
+  boundingObject Box { size 0.360 0.371 0.185 }
+}
+
+Solid {
+  translation 15.750 6.750 0.200
+  rotation 0.0000 0.0000 1.0000 0.0000
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 0.360 0.300 0.260 roughness 0.95 metalness 0 }
+      geometry Box { size 0.490 0.490 0.400 }
+    }
+  ]
+  name "rubble_12_base"
+  boundingObject Box { size 0.490 0.490 0.400 }
+}
+
+Solid {
+  translation 15.857 6.734 0.495
+  rotation 0.1611 -0.0158 0.9868 0.6661
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 0.375 0.356 0.337 roughness 0.95 metalness 0 }
+      geometry Box { size 0.366 0.358 0.249 }
+    }
+  ]
+  name "rubble_12_0"
+  boundingObject Box { size 0.366 0.358 0.249 }
+}
+
+Solid {
+  translation 15.692 6.719 0.528
+  rotation 0.0673 0.5215 0.8506 1.6599
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 0.407 0.387 0.367 roughness 0.95 metalness 0 }
+      geometry Box { size 0.273 0.359 0.315 }
+    }
+  ]
+  name "rubble_12_1"
+  boundingObject Box { size 0.273 0.359 0.315 }
+}
+
+Solid {
+  translation 15.688 6.665 0.475
+  rotation -0.3992 -0.3401 0.8515 0.9775
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 0.447 0.424 0.402 roughness 0.95 metalness 0 }
+      geometry Box { size 0.157 0.374 0.211 }
+    }
+  ]
+  name "rubble_12_2"
+  boundingObject Box { size 0.157 0.374 0.211 }
+}
+
+Solid {
+  translation 15.842 6.664 0.553
+  rotation -0.1863 -0.1043 0.9769 0.3826
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 0.326 0.310 0.293 roughness 0.95 metalness 0 }
+      geometry Box { size 0.341 0.253 0.365 }
+    }
+  ]
+  name "rubble_12_3"
+  boundingObject Box { size 0.341 0.253 0.365 }
+}
+
+Solid {
+  translation 16.250 7.250 0.200
+  rotation 0.0000 0.0000 1.0000 0.0000
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 0.360 0.300 0.260 roughness 0.95 metalness 0 }
+      geometry Box { size 0.490 0.490 0.400 }
+    }
+  ]
+  name "rubble_13_base"
+  boundingObject Box { size 0.490 0.490 0.400 }
+}
+
+Solid {
+  translation 16.126 7.268 0.558
+  rotation -0.5308 -0.2220 0.8179 2.1172
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 0.439 0.417 0.395 roughness 0.95 metalness 0 }
+      geometry Box { size 0.197 0.336 0.376 }
+    }
+  ]
+  name "rubble_13_0"
+  boundingObject Box { size 0.197 0.336 0.376 }
+}
+
+Solid {
+  translation 16.329 7.234 0.492
+  rotation 0.2181 0.3181 0.9226 1.0169
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 0.307 0.292 0.277 roughness 0.95 metalness 0 }
+      geometry Box { size 0.299 0.167 0.243 }
+    }
+  ]
+  name "rubble_13_1"
+  boundingObject Box { size 0.299 0.167 0.243 }
+}
+
+Solid {
+  translation 16.208 7.310 0.512
+  rotation 0.0843 -0.4568 0.8855 2.8834
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 0.364 0.346 0.328 roughness 0.95 metalness 0 }
+      geometry Box { size 0.315 0.231 0.285 }
+    }
+  ]
+  name "rubble_13_2"
+  boundingObject Box { size 0.315 0.231 0.285 }
+}
+
+Solid {
+  translation 16.308 7.312 0.524
+  rotation 0.2719 -0.3585 0.8930 2.9007
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 0.412 0.392 0.371 roughness 0.95 metalness 0 }
+      geometry Box { size 0.278 0.379 0.309 }
+    }
+  ]
+  name "rubble_13_3"
+  boundingObject Box { size 0.278 0.379 0.309 }
+}
+
+Solid {
+  translation 16.750 7.250 0.200
+  rotation 0.0000 0.0000 1.0000 0.0000
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 0.360 0.300 0.260 roughness 0.95 metalness 0 }
+      geometry Box { size 0.490 0.490 0.400 }
+    }
+  ]
+  name "rubble_14_base"
+  boundingObject Box { size 0.490 0.490 0.400 }
+}
+
+Solid {
+  translation 16.699 7.164 0.568
+  rotation 0.1579 0.0407 0.9866 1.1292
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 0.281 0.267 0.253 roughness 0.95 metalness 0 }
+      geometry Box { size 0.244 0.321 0.397 }
+    }
+  ]
+  name "rubble_14_0"
+  boundingObject Box { size 0.244 0.321 0.397 }
+}
+
+Solid {
+  translation 16.844 7.272 0.496
+  rotation 0.2655 0.4518 0.8517 2.3523
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 0.388 0.369 0.350 roughness 0.95 metalness 0 }
+      geometry Box { size 0.240 0.248 0.251 }
+    }
+  ]
+  name "rubble_14_1"
+  boundingObject Box { size 0.240 0.248 0.251 }
+}
+
+Solid {
+  translation 16.784 7.226 0.526
+  rotation 0.1673 0.1731 0.9706 2.9440
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 0.452 0.430 0.407 roughness 0.95 metalness 0 }
+      geometry Box { size 0.322 0.297 0.312 }
+    }
+  ]
+  name "rubble_14_2"
+  boundingObject Box { size 0.322 0.297 0.312 }
+}
+
+Solid {
+  translation 16.777 7.211 0.547
+  rotation -0.2895 0.2558 0.9224 2.7456
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 0.400 0.380 0.360 roughness 0.95 metalness 0 }
+      geometry Box { size 0.345 0.327 0.354 }
+    }
+  ]
+  name "rubble_14_3"
+  boundingObject Box { size 0.345 0.327 0.354 }
+}
+
+Solid {
+  translation 16.741 7.132 0.506
+  rotation 0.0130 0.3102 0.9506 1.3276
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 0.358 0.340 0.322 roughness 0.95 metalness 0 }
+      geometry Box { size 0.185 0.342 0.271 }
+    }
+  ]
+  name "rubble_14_4"
+  boundingObject Box { size 0.185 0.342 0.271 }
+}
+
+Solid {
+  translation 12.250 8.250 0.200
+  rotation 0.0000 0.0000 1.0000 0.0000
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 0.360 0.300 0.260 roughness 0.95 metalness 0 }
+      geometry Box { size 0.490 0.490 0.400 }
+    }
+  ]
+  name "rubble_15_base"
+  boundingObject Box { size 0.490 0.490 0.400 }
+}
+
+Solid {
+  translation 12.162 8.144 0.534
+  rotation 0.1711 -0.2822 0.9440 0.9563
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 0.396 0.376 0.357 roughness 0.95 metalness 0 }
+      geometry Box { size 0.252 0.188 0.328 }
+    }
+  ]
+  name "rubble_15_0"
+  boundingObject Box { size 0.252 0.188 0.328 }
+}
+
+Solid {
+  translation 12.302 8.357 0.454
+  rotation 0.2069 -0.0418 0.9775 1.7519
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 0.291 0.276 0.262 roughness 0.95 metalness 0 }
+      geometry Box { size 0.205 0.227 0.167 }
+    }
+  ]
+  name "rubble_15_1"
+  boundingObject Box { size 0.205 0.227 0.167 }
+}
+
+Solid {
+  translation 12.265 8.213 0.570
+  rotation 0.3018 -0.1352 0.9437 1.2557
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 0.386 0.367 0.348 roughness 0.95 metalness 0 }
+      geometry Box { size 0.218 0.319 0.399 }
+    }
+  ]
+  name "rubble_15_2"
+  boundingObject Box { size 0.218 0.319 0.399 }
+}
+
+Solid {
+  translation 12.187 8.279 0.535
+  rotation -0.3163 0.1989 0.9276 2.6759
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 0.471 0.448 0.424 roughness 0.95 metalness 0 }
+      geometry Box { size 0.210 0.290 0.329 }
+    }
+  ]
+  name "rubble_15_3"
+  boundingObject Box { size 0.210 0.290 0.329 }
+}
+
+Solid {
+  translation 12.185 8.190 0.562
+  rotation -0.4782 0.2599 0.8389 2.7365
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 0.407 0.387 0.367 roughness 0.95 metalness 0 }
+      geometry Box { size 0.243 0.363 0.383 }
+    }
+  ]
+  name "rubble_15_4"
+  boundingObject Box { size 0.243 0.363 0.383 }
+}
+
+Solid {
+  translation 14.750 8.250 0.200
+  rotation 0.0000 0.0000 1.0000 0.0000
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 0.360 0.300 0.260 roughness 0.95 metalness 0 }
+      geometry Box { size 0.490 0.490 0.400 }
+    }
+  ]
+  name "rubble_16_base"
+  boundingObject Box { size 0.490 0.490 0.400 }
+}
+
+Solid {
+  translation 14.688 8.257 0.521
+  rotation -0.3981 -0.3987 0.8262 2.2486
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 0.359 0.341 0.323 roughness 0.95 metalness 0 }
+      geometry Box { size 0.360 0.317 0.302 }
+    }
+  ]
+  name "rubble_16_0"
+  boundingObject Box { size 0.360 0.317 0.302 }
+}
+
+Solid {
+  translation 14.807 8.199 0.535
+  rotation -0.4613 -0.1207 0.8790 1.5468
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 0.302 0.287 0.272 roughness 0.95 metalness 0 }
+      geometry Box { size 0.323 0.205 0.330 }
+    }
+  ]
+  name "rubble_16_1"
+  boundingObject Box { size 0.323 0.205 0.330 }
+}
+
+Solid {
+  translation 14.851 8.176 0.520
+  rotation -0.5136 0.2251 0.8279 2.5601
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 0.492 0.468 0.443 roughness 0.95 metalness 0 }
+      geometry Box { size 0.193 0.163 0.299 }
+    }
+  ]
+  name "rubble_16_2"
+  boundingObject Box { size 0.193 0.163 0.299 }
+}
+
+Solid {
+  translation 14.651 8.300 0.550
+  rotation -0.4717 -0.1169 0.8740 1.5552
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 0.363 0.345 0.327 roughness 0.95 metalness 0 }
+      geometry Box { size 0.291 0.229 0.359 }
+    }
+  ]
+  name "rubble_16_3"
+  boundingObject Box { size 0.291 0.229 0.359 }
+}
+
+Solid {
+  translation 14.740 8.271 0.548
+  rotation -0.3464 0.2584 0.9018 1.0371
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 0.411 0.390 0.370 roughness 0.95 metalness 0 }
+      geometry Box { size 0.189 0.203 0.355 }
+    }
+  ]
+  name "rubble_16_4"
+  boundingObject Box { size 0.189 0.203 0.355 }
+}
+
+Solid {
+  translation 15.250 8.250 0.200
+  rotation 0.0000 0.0000 1.0000 0.0000
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 0.360 0.300 0.260 roughness 0.95 metalness 0 }
+      geometry Box { size 0.490 0.490 0.400 }
+    }
+  ]
+  name "rubble_17_base"
+  boundingObject Box { size 0.490 0.490 0.400 }
+}
+
+Solid {
+  translation 15.343 8.203 0.545
+  rotation -0.1531 0.1051 0.9826 2.8866
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 0.368 0.350 0.331 roughness 0.95 metalness 0 }
+      geometry Box { size 0.379 0.161 0.349 }
+    }
+  ]
+  name "rubble_17_0"
+  boundingObject Box { size 0.379 0.161 0.349 }
+}
+
+Solid {
+  translation 15.358 8.124 0.464
+  rotation -0.4195 0.1948 0.8866 0.1794
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 0.363 0.345 0.327 roughness 0.95 metalness 0 }
+      geometry Box { size 0.352 0.324 0.188 }
+    }
+  ]
+  name "rubble_17_1"
+  boundingObject Box { size 0.352 0.324 0.188 }
+}
+
+Solid {
+  translation 15.356 8.129 0.550
+  rotation -0.4704 0.3649 0.8034 0.1345
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 0.340 0.323 0.306 roughness 0.95 metalness 0 }
+      geometry Box { size 0.180 0.256 0.360 }
+    }
+  ]
+  name "rubble_17_2"
+  boundingObject Box { size 0.180 0.256 0.360 }
+}
+
+Solid {
+  translation 15.750 8.250 0.200
+  rotation 0.0000 0.0000 1.0000 0.0000
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 0.360 0.300 0.260 roughness 0.95 metalness 0 }
+      geometry Box { size 0.490 0.490 0.400 }
+    }
+  ]
+  name "rubble_18_base"
+  boundingObject Box { size 0.490 0.490 0.400 }
+}
+
+Solid {
+  translation 15.654 8.193 0.507
+  rotation 0.3643 -0.3539 0.8615 1.4059
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 0.353 0.335 0.317 roughness 0.95 metalness 0 }
+      geometry Box { size 0.249 0.194 0.275 }
+    }
+  ]
+  name "rubble_18_0"
+  boundingObject Box { size 0.249 0.194 0.275 }
+}
+
+Solid {
+  translation 15.684 8.273 0.524
+  rotation 0.3323 -0.3747 0.8655 1.3461
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 0.434 0.412 0.390 roughness 0.95 metalness 0 }
+      geometry Box { size 0.212 0.210 0.309 }
+    }
+  ]
+  name "rubble_18_1"
+  boundingObject Box { size 0.212 0.210 0.309 }
+}
+
+Solid {
+  translation 15.762 8.260 0.558
+  rotation 0.2713 0.0467 0.9614 2.8900
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 0.295 0.281 0.266 roughness 0.95 metalness 0 }
+      geometry Box { size 0.297 0.373 0.376 }
+    }
+  ]
+  name "rubble_18_2"
+  boundingObject Box { size 0.297 0.373 0.376 }
+}
+
+Solid {
+  translation 14.750 8.750 0.200
+  rotation 0.0000 0.0000 1.0000 0.0000
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 0.360 0.300 0.260 roughness 0.95 metalness 0 }
+      geometry Box { size 0.490 0.490 0.400 }
+    }
+  ]
+  name "rubble_19_base"
+  boundingObject Box { size 0.490 0.490 0.400 }
+}
+
+Solid {
+  translation 14.685 8.874 0.539
+  rotation -0.3764 0.4516 0.8090 2.6847
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 0.467 0.444 0.421 roughness 0.95 metalness 0 }
+      geometry Box { size 0.321 0.316 0.338 }
+    }
+  ]
+  name "rubble_19_0"
+  boundingObject Box { size 0.321 0.316 0.338 }
+}
+
+Solid {
+  translation 14.742 8.716 0.547
+  rotation 0.4825 -0.4578 0.7467 1.6696
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 0.378 0.359 0.340 roughness 0.95 metalness 0 }
+      geometry Box { size 0.162 0.171 0.353 }
+    }
+  ]
+  name "rubble_19_1"
+  boundingObject Box { size 0.162 0.171 0.353 }
+}
+
+Solid {
+  translation 14.849 8.626 0.533
+  rotation 0.0287 -0.4791 0.8773 2.5145
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 0.299 0.284 0.269 roughness 0.95 metalness 0 }
+      geometry Box { size 0.179 0.241 0.327 }
+    }
+  ]
+  name "rubble_19_2"
+  boundingObject Box { size 0.179 0.241 0.327 }
+}
+
+Solid {
+  translation 14.701 8.654 0.537
+  rotation 0.3416 0.3560 0.8698 2.6888
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 0.347 0.329 0.312 roughness 0.95 metalness 0 }
+      geometry Box { size 0.158 0.238 0.333 }
+    }
+  ]
+  name "rubble_19_3"
+  boundingObject Box { size 0.158 0.238 0.333 }
+}
+
+Solid {
+  translation 15.250 8.750 0.200
+  rotation 0.0000 0.0000 1.0000 0.0000
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 0.360 0.300 0.260 roughness 0.95 metalness 0 }
+      geometry Box { size 0.490 0.490 0.400 }
+    }
+  ]
+  name "rubble_20_base"
+  boundingObject Box { size 0.490 0.490 0.400 }
+}
+
+Solid {
+  translation 15.360 8.752 0.471
+  rotation -0.1274 0.4629 0.8772 1.5116
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 0.309 0.293 0.278 roughness 0.95 metalness 0 }
+      geometry Box { size 0.344 0.266 0.201 }
+    }
+  ]
+  name "rubble_20_0"
+  boundingObject Box { size 0.344 0.266 0.201 }
+}
+
+Solid {
+  translation 15.339 8.771 0.515
+  rotation 0.0227 -0.5307 0.8473 3.0781
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 0.498 0.473 0.448 roughness 0.95 metalness 0 }
+      geometry Box { size 0.337 0.270 0.290 }
+    }
+  ]
+  name "rubble_20_1"
+  boundingObject Box { size 0.337 0.270 0.290 }
+}
+
+Solid {
+  translation 15.204 8.726 0.494
+  rotation -0.3957 -0.4609 0.7944 0.9440
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 0.456 0.433 0.410 roughness 0.95 metalness 0 }
+      geometry Box { size 0.321 0.196 0.247 }
+    }
+  ]
+  name "rubble_20_2"
+  boundingObject Box { size 0.321 0.196 0.247 }
+}
+
+Solid {
+  translation 15.191 8.815 0.485
+  rotation 0.0224 -0.5479 0.8362 0.3828
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 0.350 0.332 0.315 roughness 0.95 metalness 0 }
+      geometry Box { size 0.273 0.246 0.230 }
+    }
+  ]
+  name "rubble_20_3"
+  boundingObject Box { size 0.273 0.246 0.230 }
+}
+
+Solid {
+  translation 8.750 9.250 0.200
+  rotation 0.0000 0.0000 1.0000 0.0000
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 0.360 0.300 0.260 roughness 0.95 metalness 0 }
+      geometry Box { size 0.490 0.490 0.400 }
+    }
+  ]
+  name "rubble_21_base"
+  boundingObject Box { size 0.490 0.490 0.400 }
+}
+
+Solid {
+  translation 8.875 9.245 0.454
+  rotation 0.4314 0.4468 0.7837 3.0466
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 0.459 0.436 0.413 roughness 0.95 metalness 0 }
+      geometry Box { size 0.225 0.225 0.167 }
+    }
+  ]
+  name "rubble_21_0"
+  boundingObject Box { size 0.225 0.225 0.167 }
+}
+
+Solid {
+  translation 8.655 9.256 0.545
+  rotation 0.0840 0.5470 0.8329 2.4628
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 0.435 0.413 0.391 roughness 0.95 metalness 0 }
+      geometry Box { size 0.363 0.362 0.350 }
+    }
+  ]
+  name "rubble_21_1"
+  boundingObject Box { size 0.363 0.362 0.350 }
+}
+
+Solid {
+  translation 8.787 9.225 0.563
+  rotation -0.0398 0.5384 0.8417 1.6717
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 0.317 0.301 0.285 roughness 0.95 metalness 0 }
+      geometry Box { size 0.322 0.233 0.386 }
+    }
+  ]
+  name "rubble_21_2"
+  boundingObject Box { size 0.322 0.233 0.386 }
+}
+
+Solid {
+  translation 8.856 9.168 0.515
+  rotation -0.1127 0.2890 0.9507 0.1574
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 0.302 0.287 0.272 roughness 0.95 metalness 0 }
+      geometry Box { size 0.184 0.308 0.291 }
+    }
+  ]
+  name "rubble_21_3"
+  boundingObject Box { size 0.184 0.308 0.291 }
+}
+
+Solid {
+  translation 8.688 9.284 0.458
+  rotation 0.0306 -0.4897 0.8714 0.2287
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 0.467 0.444 0.420 roughness 0.95 metalness 0 }
+      geometry Box { size 0.276 0.211 0.177 }
+    }
+  ]
+  name "rubble_21_4"
+  boundingObject Box { size 0.276 0.211 0.177 }
+}
+
+Solid {
+  translation 1.250 10.250 0.200
+  rotation 0.0000 0.0000 1.0000 0.0000
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 0.360 0.300 0.260 roughness 0.95 metalness 0 }
+      geometry Box { size 0.490 0.490 0.400 }
+    }
+  ]
+  name "rubble_22_base"
+  boundingObject Box { size 0.490 0.490 0.400 }
+}
+
+Solid {
+  translation 1.273 10.354 0.499
+  rotation -0.0164 0.3793 0.9251 0.6909
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 0.324 0.308 0.292 roughness 0.95 metalness 0 }
+      geometry Box { size 0.343 0.268 0.258 }
+    }
+  ]
+  name "rubble_22_0"
+  boundingObject Box { size 0.343 0.268 0.258 }
+}
+
+Solid {
+  translation 1.238 10.215 0.474
+  rotation 0.4530 -0.3416 0.8234 1.5147
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 0.296 0.281 0.266 roughness 0.95 metalness 0 }
+      geometry Box { size 0.264 0.357 0.209 }
+    }
+  ]
+  name "rubble_22_1"
+  boundingObject Box { size 0.264 0.357 0.209 }
+}
+
+Solid {
+  translation 1.122 10.258 0.496
+  rotation -0.1408 0.4438 0.8850 0.2401
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 0.415 0.395 0.374 roughness 0.95 metalness 0 }
+      geometry Box { size 0.343 0.375 0.252 }
+    }
+  ]
+  name "rubble_22_2"
+  boundingObject Box { size 0.343 0.375 0.252 }
+}
+
+Solid {
+  translation 1.211 10.377 0.498
+  rotation -0.4892 0.4564 0.7433 2.1865
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 0.421 0.400 0.379 roughness 0.95 metalness 0 }
+      geometry Box { size 0.267 0.283 0.256 }
+    }
+  ]
+  name "rubble_22_3"
+  boundingObject Box { size 0.267 0.283 0.256 }
+}
+
+Solid {
+  translation 1.378 10.202 0.509
+  rotation 0.3404 0.1785 0.9232 3.1221
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 0.342 0.325 0.308 roughness 0.95 metalness 0 }
+      geometry Box { size 0.274 0.339 0.278 }
+    }
+  ]
+  name "rubble_22_4"
+  boundingObject Box { size 0.274 0.339 0.278 }
+}
+
+Solid {
+  translation 1.750 10.250 0.200
+  rotation 0.0000 0.0000 1.0000 0.0000
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 0.360 0.300 0.260 roughness 0.95 metalness 0 }
+      geometry Box { size 0.490 0.490 0.400 }
+    }
+  ]
+  name "rubble_23_base"
+  boundingObject Box { size 0.490 0.490 0.400 }
+}
+
+Solid {
+  translation 1.726 10.284 0.564
+  rotation -0.2405 -0.2479 0.9385 1.5906
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 0.409 0.389 0.368 roughness 0.95 metalness 0 }
+      geometry Box { size 0.275 0.338 0.388 }
+    }
+  ]
+  name "rubble_23_0"
+  boundingObject Box { size 0.275 0.338 0.388 }
+}
+
+Solid {
+  translation 1.786 10.379 0.465
+  rotation 0.2993 0.0835 0.9505 1.1572
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 0.368 0.350 0.332 roughness 0.95 metalness 0 }
+      geometry Box { size 0.276 0.375 0.191 }
+    }
+  ]
+  name "rubble_23_1"
+  boundingObject Box { size 0.276 0.375 0.191 }
+}
+
+Solid {
+  translation 1.854 10.361 0.529
+  rotation 0.4151 -0.1397 0.8990 1.4588
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 0.455 0.432 0.410 roughness 0.95 metalness 0 }
+      geometry Box { size 0.365 0.356 0.317 }
+    }
+  ]
+  name "rubble_23_2"
+  boundingObject Box { size 0.365 0.356 0.317 }
+}
+
+Solid {
+  translation 1.708 10.239 0.505
+  rotation -0.4486 -0.1702 0.8774 1.3044
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 0.284 0.270 0.256 roughness 0.95 metalness 0 }
+      geometry Box { size 0.236 0.322 0.270 }
+    }
+  ]
+  name "rubble_23_3"
+  boundingObject Box { size 0.236 0.322 0.270 }
+}
+
+Solid {
+  translation 2.250 10.250 0.200
+  rotation 0.0000 0.0000 1.0000 0.0000
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 0.360 0.300 0.260 roughness 0.95 metalness 0 }
+      geometry Box { size 0.490 0.490 0.400 }
+    }
+  ]
+  name "rubble_24_base"
+  boundingObject Box { size 0.490 0.490 0.400 }
+}
+
+Solid {
+  translation 2.324 10.367 0.461
+  rotation -0.0997 0.5027 0.8587 0.9025
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 0.373 0.354 0.335 roughness 0.95 metalness 0 }
+      geometry Box { size 0.337 0.235 0.182 }
+    }
+  ]
+  name "rubble_24_0"
+  boundingObject Box { size 0.337 0.235 0.182 }
+}
+
+Solid {
+  translation 2.176 10.336 0.559
+  rotation 0.5107 -0.1115 0.8525 1.3356
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 0.294 0.279 0.265 roughness 0.95 metalness 0 }
+      geometry Box { size 0.213 0.227 0.378 }
+    }
+  ]
+  name "rubble_24_1"
+  boundingObject Box { size 0.213 0.227 0.378 }
+}
+
+Solid {
+  translation 2.147 10.160 0.536
+  rotation 0.3074 -0.4487 0.8392 2.0410
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 0.321 0.305 0.289 roughness 0.95 metalness 0 }
+      geometry Box { size 0.197 0.184 0.333 }
+    }
+  ]
+  name "rubble_24_2"
+  boundingObject Box { size 0.197 0.184 0.333 }
+}
+
+Solid {
+  translation 1.250 10.750 0.200
+  rotation 0.0000 0.0000 1.0000 0.0000
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 0.360 0.300 0.260 roughness 0.95 metalness 0 }
+      geometry Box { size 0.490 0.490 0.400 }
+    }
+  ]
+  name "rubble_25_base"
+  boundingObject Box { size 0.490 0.490 0.400 }
+}
+
+Solid {
+  translation 1.263 10.759 0.569
+  rotation -0.1730 0.5035 0.8465 3.0461
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 0.303 0.288 0.272 roughness 0.95 metalness 0 }
+      geometry Box { size 0.171 0.291 0.399 }
+    }
+  ]
+  name "rubble_25_0"
+  boundingObject Box { size 0.171 0.291 0.399 }
+}
+
+Solid {
+  translation 1.151 10.689 0.529
+  rotation -0.2828 -0.0259 0.9588 2.4922
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 0.469 0.445 0.422 roughness 0.95 metalness 0 }
+      geometry Box { size 0.277 0.247 0.318 }
+    }
+  ]
+  name "rubble_25_1"
+  boundingObject Box { size 0.277 0.247 0.318 }
+}
+
+Solid {
+  translation 1.221 10.794 0.456
+  rotation -0.2645 0.0101 0.9643 2.8434
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 0.306 0.290 0.275 roughness 0.95 metalness 0 }
+      geometry Box { size 0.331 0.306 0.172 }
+    }
+  ]
+  name "rubble_25_2"
+  boundingObject Box { size 0.331 0.306 0.172 }
+}
+
+Solid {
+  translation 1.750 10.750 0.200
+  rotation 0.0000 0.0000 1.0000 0.0000
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 0.360 0.300 0.260 roughness 0.95 metalness 0 }
+      geometry Box { size 0.490 0.490 0.400 }
+    }
+  ]
+  name "rubble_26_base"
+  boundingObject Box { size 0.490 0.490 0.400 }
+}
+
+Solid {
+  translation 1.672 10.755 0.558
+  rotation -0.0983 0.4572 0.8839 3.1167
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 0.343 0.326 0.309 roughness 0.95 metalness 0 }
+      geometry Box { size 0.174 0.239 0.376 }
+    }
+  ]
+  name "rubble_26_0"
+  boundingObject Box { size 0.174 0.239 0.376 }
+}
+
+Solid {
+  translation 1.676 10.818 0.513
+  rotation -0.2122 -0.0183 0.9770 0.0269
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 0.498 0.473 0.448 roughness 0.95 metalness 0 }
+      geometry Box { size 0.263 0.356 0.286 }
+    }
+  ]
+  name "rubble_26_1"
+  boundingObject Box { size 0.263 0.356 0.286 }
+}
+
+Solid {
+  translation 1.690 10.761 0.566
+  rotation -0.0751 0.3265 0.9422 2.6464
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 0.330 0.314 0.297 roughness 0.95 metalness 0 }
+      geometry Box { size 0.301 0.363 0.392 }
+    }
+  ]
+  name "rubble_26_2"
+  boundingObject Box { size 0.301 0.363 0.392 }
+}
+
+Solid {
+  translation 1.654 10.671 0.496
+  rotation 0.0802 0.1298 0.9883 3.0162
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 0.397 0.377 0.357 roughness 0.95 metalness 0 }
+      geometry Box { size 0.213 0.312 0.253 }
+    }
+  ]
+  name "rubble_26_3"
+  boundingObject Box { size 0.213 0.312 0.253 }
+}
+
+Solid {
+  translation 10.250 10.750 0.200
+  rotation 0.0000 0.0000 1.0000 0.0000
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 0.360 0.300 0.260 roughness 0.95 metalness 0 }
+      geometry Box { size 0.490 0.490 0.400 }
+    }
+  ]
+  name "rubble_27_base"
+  boundingObject Box { size 0.490 0.490 0.400 }
+}
+
+Solid {
+  translation 10.245 10.700 0.479
+  rotation -0.0116 -0.0017 0.9999 1.8818
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 0.333 0.317 0.300 roughness 0.95 metalness 0 }
+      geometry Box { size 0.267 0.368 0.218 }
+    }
+  ]
+  name "rubble_27_0"
+  boundingObject Box { size 0.267 0.368 0.218 }
+}
+
+Solid {
+  translation 10.271 10.737 0.537
+  rotation -0.4234 0.0048 0.9059 1.6603
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 0.310 0.294 0.279 roughness 0.95 metalness 0 }
+      geometry Box { size 0.191 0.325 0.335 }
+    }
+  ]
+  name "rubble_27_1"
+  boundingObject Box { size 0.191 0.325 0.335 }
+}
+
+Solid {
+  translation 10.282 10.745 0.472
+  rotation -0.4119 0.4181 0.8097 2.1939
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 0.330 0.313 0.297 roughness 0.95 metalness 0 }
+      geometry Box { size 0.325 0.377 0.203 }
+    }
+  ]
+  name "rubble_27_2"
+  boundingObject Box { size 0.325 0.377 0.203 }
+}
+
+Solid {
+  translation 10.165 10.650 0.451
+  rotation 0.0840 0.0040 0.9965 2.0732
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 0.348 0.330 0.313 roughness 0.95 metalness 0 }
+      geometry Box { size 0.296 0.341 0.163 }
+    }
+  ]
+  name "rubble_27_3"
+  boundingObject Box { size 0.296 0.341 0.163 }
+}
+
+Solid {
+  translation 10.334 10.677 0.548
+  rotation 0.2970 -0.2686 0.9163 1.9655
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 0.469 0.446 0.423 roughness 0.95 metalness 0 }
+      geometry Box { size 0.225 0.328 0.355 }
+    }
+  ]
+  name "rubble_27_4"
+  boundingObject Box { size 0.225 0.328 0.355 }
+}
+
+Solid {
+  translation 10.750 10.750 0.200
+  rotation 0.0000 0.0000 1.0000 0.0000
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 0.360 0.300 0.260 roughness 0.95 metalness 0 }
+      geometry Box { size 0.490 0.490 0.400 }
+    }
+  ]
+  name "rubble_28_base"
+  boundingObject Box { size 0.490 0.490 0.400 }
+}
+
+Solid {
+  translation 10.706 10.656 0.448
+  rotation -0.2984 0.3233 0.8980 2.1401
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 0.289 0.275 0.260 roughness 0.95 metalness 0 }
+      geometry Box { size 0.288 0.269 0.156 }
+    }
+  ]
+  name "rubble_28_0"
+  boundingObject Box { size 0.288 0.269 0.156 }
+}
+
+Solid {
+  translation 10.702 10.690 0.458
+  rotation -0.4536 -0.4724 0.7557 0.4368
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 0.368 0.349 0.331 roughness 0.95 metalness 0 }
+      geometry Box { size 0.168 0.317 0.176 }
+    }
+  ]
+  name "rubble_28_1"
+  boundingObject Box { size 0.168 0.317 0.176 }
+}
+
+Solid {
+  translation 10.797 10.691 0.475
+  rotation 0.0198 -0.2311 0.9727 2.9803
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 0.358 0.340 0.322 roughness 0.95 metalness 0 }
+      geometry Box { size 0.365 0.297 0.211 }
+    }
+  ]
+  name "rubble_28_2"
+  boundingObject Box { size 0.365 0.297 0.211 }
+}
+
+Solid {
+  translation 10.778 10.846 0.550
+  rotation -0.1221 0.2304 0.9654 1.9498
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 0.396 0.376 0.356 roughness 0.95 metalness 0 }
+      geometry Box { size 0.335 0.297 0.361 }
+    }
+  ]
+  name "rubble_28_3"
+  boundingObject Box { size 0.335 0.297 0.361 }
+}
+
+Solid {
+  translation 1.250 1.250 0.006
+  rotation 0.0000 0.0000 1.0000 0.0000
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 0.100 0.550 0.400 roughness 0.8 metalness 0 }
+      geometry Box { size 0.480 0.480 0.012 }
+    }
+  ]
+  name "mark_2_2"
+}
+
+Solid {
+  translation 1.750 1.250 0.006
+  rotation 0.0000 0.0000 1.0000 0.0000
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 0.100 0.550 0.400 roughness 0.8 metalness 0 }
+      geometry Box { size 0.480 0.480 0.012 }
+    }
+  ]
+  name "mark_3_2"
+}
+
+Solid {
+  translation 2.250 1.250 0.006
+  rotation 0.0000 0.0000 1.0000 0.0000
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 0.100 0.550 0.400 roughness 0.8 metalness 0 }
+      geometry Box { size 0.480 0.480 0.012 }
+    }
+  ]
+  name "mark_4_2"
+}
+
+Solid {
+  translation 2.750 1.250 0.006
+  rotation 0.0000 0.0000 1.0000 0.0000
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 0.100 0.550 0.400 roughness 0.8 metalness 0 }
+      geometry Box { size 0.480 0.480 0.012 }
+    }
+  ]
+  name "mark_5_2"
+}
+
+Solid {
+  translation 1.250 1.750 0.006
+  rotation 0.0000 0.0000 1.0000 0.0000
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 0.100 0.550 0.400 roughness 0.8 metalness 0 }
+      geometry Box { size 0.480 0.480 0.012 }
+    }
+  ]
+  name "mark_2_3"
+}
+
+Solid {
+  translation 1.750 1.750 0.006
+  rotation 0.0000 0.0000 1.0000 0.0000
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 0.100 0.550 0.400 roughness 0.8 metalness 0 }
+      geometry Box { size 0.480 0.480 0.012 }
+    }
+  ]
+  name "mark_3_3"
+}
+
+Solid {
+  translation 2.250 1.750 0.006
+  rotation 0.0000 0.0000 1.0000 0.0000
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 0.100 0.550 0.400 roughness 0.8 metalness 0 }
+      geometry Box { size 0.480 0.480 0.012 }
+    }
+  ]
+  name "mark_4_3"
+}
+
+Solid {
+  translation 2.750 1.750 0.006
+  rotation 0.0000 0.0000 1.0000 0.0000
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 0.100 0.550 0.400 roughness 0.8 metalness 0 }
+      geometry Box { size 0.480 0.480 0.012 }
+    }
+  ]
+  name "mark_5_3"
+}
+
+Solid {
+  translation 8.750 3.250 0.006
+  rotation 0.0000 0.0000 1.0000 0.0000
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 0.750 0.100 0.080 roughness 0.8 metalness 0 }
+      geometry Box { size 0.480 0.480 0.012 }
+    }
+  ]
+  name "mark_17_6"
+}
+
+Solid {
+  translation 9.250 3.250 0.006
+  rotation 0.0000 0.0000 1.0000 0.0000
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 0.750 0.100 0.080 roughness 0.8 metalness 0 }
+      geometry Box { size 0.480 0.480 0.012 }
+    }
+  ]
+  name "mark_18_6"
+}
+
+Solid {
+  translation 9.750 3.250 0.006
+  rotation 0.0000 0.0000 1.0000 0.0000
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 0.750 0.100 0.080 roughness 0.8 metalness 0 }
+      geometry Box { size 0.480 0.480 0.012 }
+    }
+  ]
+  name "mark_19_6"
+}
+
+Solid {
+  translation 10.250 3.250 0.006
+  rotation 0.0000 0.0000 1.0000 0.0000
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 0.750 0.100 0.080 roughness 0.8 metalness 0 }
+      geometry Box { size 0.480 0.480 0.012 }
+    }
+  ]
+  name "mark_20_6"
+}
+
+Solid {
+  translation 8.750 3.750 0.006
+  rotation 0.0000 0.0000 1.0000 0.0000
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 0.750 0.100 0.080 roughness 0.8 metalness 0 }
+      geometry Box { size 0.480 0.480 0.012 }
+    }
+  ]
+  name "mark_17_7"
+}
+
+Solid {
+  translation 9.250 3.750 0.006
+  rotation 0.0000 0.0000 1.0000 0.0000
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 0.750 0.100 0.080 roughness 0.8 metalness 0 }
+      geometry Box { size 0.480 0.480 0.012 }
+    }
+  ]
+  name "mark_18_7"
+}
+
+Solid {
+  translation 9.750 3.750 0.006
+  rotation 0.0000 0.0000 1.0000 0.0000
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 0.750 0.100 0.080 roughness 0.8 metalness 0 }
+      geometry Box { size 0.480 0.480 0.012 }
+    }
+  ]
+  name "mark_19_7"
+}
+
+Solid {
+  translation 10.250 3.750 0.006
+  rotation 0.0000 0.0000 1.0000 0.0000
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 0.750 0.100 0.080 roughness 0.8 metalness 0 }
+      geometry Box { size 0.480 0.480 0.012 }
+    }
+  ]
+  name "mark_20_7"
+}
+
+Solid {
+  translation 8.750 4.250 0.006
+  rotation 0.0000 0.0000 1.0000 0.0000
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 0.750 0.100 0.080 roughness 0.8 metalness 0 }
+      geometry Box { size 0.480 0.480 0.012 }
+    }
+  ]
+  name "mark_17_8"
+}
+
+Solid {
+  translation 9.250 4.250 0.006
+  rotation 0.0000 0.0000 1.0000 0.0000
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 0.750 0.100 0.080 roughness 0.8 metalness 0 }
+      geometry Box { size 0.480 0.480 0.012 }
+    }
+  ]
+  name "mark_18_8"
+}
+
+Solid {
+  translation 9.750 4.250 0.006
+  rotation 0.0000 0.0000 1.0000 0.0000
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 0.750 0.100 0.080 roughness 0.8 metalness 0 }
+      geometry Box { size 0.480 0.480 0.012 }
+    }
+  ]
+  name "mark_19_8"
+}
+
+Solid {
+  translation 10.250 4.250 0.006
+  rotation 0.0000 0.0000 1.0000 0.0000
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 0.750 0.100 0.080 roughness 0.8 metalness 0 }
+      geometry Box { size 0.480 0.480 0.012 }
+    }
+  ]
+  name "mark_20_8"
+}
+
+DEF VICTIM_1 Solid {
+  translation 3.750 9.250 0.09
+  children [
+    Shape { appearance PBRAppearance { baseColor 1 0.45 0 roughness 0.6 metalness 0 emissiveColor 0.25 0.08 0 }
+      geometry Box { size 0.55 0.22 0.14 } }
+    Transform { translation 0.36 0 0.02 children [ Shape { appearance PBRAppearance { baseColor 1 0.75 0.55 roughness 0.6 metalness 0 }
+      geometry Sphere { radius 0.10 subdivision 2 } } ] }
+  ]
+  name "victim_1"
+}
+
+DEF VICTIM_2 Solid {
+  translation 12.250 2.250 0.09
+  children [
+    Shape { appearance PBRAppearance { baseColor 1 0.45 0 roughness 0.6 metalness 0 emissiveColor 0.25 0.08 0 }
+      geometry Box { size 0.55 0.22 0.14 } }
+    Transform { translation 0.36 0 0.02 children [ Shape { appearance PBRAppearance { baseColor 1 0.75 0.55 roughness 0.6 metalness 0 }
+      geometry Sphere { radius 0.10 subdivision 2 } } ] }
+  ]
+  name "victim_2"
+}
+
+DEF VICTIM_3 Solid {
+  translation 17.750 10.250 0.09
+  children [
+    Shape { appearance PBRAppearance { baseColor 1 0.45 0 roughness 0.6 metalness 0 emissiveColor 0.25 0.08 0 }
+      geometry Box { size 0.55 0.22 0.14 } }
+    Transform { translation 0.36 0 0.02 children [ Shape { appearance PBRAppearance { baseColor 1 0.75 0.55 roughness 0.6 metalness 0 }
+      geometry Sphere { radius 0.10 subdivision 2 } } ] }
+  ]
+  name "victim_3"
+}
+
+DEF VICTIM_4 Solid {
+  translation 17.750 2.750 0.09
+  children [
+    Shape { appearance PBRAppearance { baseColor 1 0.45 0 roughness 0.6 metalness 0 emissiveColor 0.25 0.08 0 }
+      geometry Box { size 0.55 0.22 0.14 } }
+    Transform { translation 0.36 0 0.02 children [ Shape { appearance PBRAppearance { baseColor 1 0.75 0.55 roughness 0.6 metalness 0 }
+      geometry Sphere { radius 0.10 subdivision 2 } } ] }
+  ]
+  name "victim_4"
+}
+
+PointLight {
+  location 3.50 8.50 2.1
+  color 1 0.55 0.38
+  intensity 0.7
+  radius 8
+  castShadows FALSE
+}
+
+PointLight {
+  location 10.00 8.50 2.1
+  color 1 0.55 0.38
+  intensity 0.7
+  radius 8
+  castShadows FALSE
+}
+
+PointLight {
+  location 16.50 8.50 2.1
+  color 1 0.55 0.38
+  intensity 0.7
+  radius 8
+  castShadows FALSE
+}
+
+PointLight {
+  location 3.50 3.00 2.1
+  color 1 0.55 0.38
+  intensity 0.7
+  radius 8
+  castShadows FALSE
+}
+
+PointLight {
+  location 10.00 3.00 2.1
+  color 1 0.55 0.38
+  intensity 0.7
+  radius 8
+  castShadows FALSE
+}
+
+PointLight {
+  location 16.50 3.00 2.1
+  color 1 0.55 0.38
+  intensity 0.7
+  radius 8
+  castShadows FALSE
+}
+
+PointLight {
+  location 10.00 6.00 2.1
+  color 1 0.55 0.38
+  intensity 0.7
+  radius 8
+  castShadows FALSE
+}
