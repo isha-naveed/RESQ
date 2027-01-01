@@ -34,7 +34,8 @@ class Assignment:
 
 def robot_costmap(view: np.ndarray, cfg: RobotConfig, res: float, start: Optional[Cell] = None,
                   hazard: Optional[np.ndarray] = None, hazard_cost: float = 8.0,
-                  unknown_cost: float = 2.0) -> Tuple[np.ndarray, np.ndarray]:
+                  unknown_cost: float = 2.0, clearance_m: float = 0.0,
+                  clearance_cost: float = 2.0) -> Tuple[np.ndarray, np.ndarray]:
     """(blocked, extra_cost) for one robot.
 
     * blocked : occupied cells inflated by the robot's footprint (SERPENT small, TERRA big)
@@ -42,6 +43,8 @@ def robot_costmap(view: np.ndarray, cfg: RobotConfig, res: float, start: Optiona
                 walls appear); hazard zones cost a lot for ground robots (AERO flies over).
     * around `start` the inflation is lifted (only truly occupied cells stay blocked) so a robot
       that finds a wall right next to it can always plan its way out.
+    * clearance_m > 0 adds a soft cost band (not a hard block) this far beyond the footprint so
+      planned paths keep away from walls/door jambs instead of grazing them (default 0 = off).
     """
     blocked = inflate(view == OCC, cfg.radius_m / res)
     if start is not None:
@@ -51,6 +54,9 @@ def robot_costmap(view: np.ndarray, cfg: RobotConfig, res: float, start: Optiona
         xs = slice(max(x - r, 0), x + r + 1)
         blocked[ys, xs] = view[ys, xs] == OCC
     extra = (view == UNKNOWN).astype(float) * unknown_cost
+    if clearance_m > 0:
+        soft = inflate(view == OCC, (cfg.radius_m + clearance_m) / res) & ~blocked
+        extra = extra + soft.astype(float) * clearance_cost
     if hazard is not None and cfg.kind == "ground":
         extra = extra + hazard.astype(float) * hazard_cost
     return blocked, extra

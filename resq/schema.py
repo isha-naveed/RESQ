@@ -32,8 +32,21 @@ AERO = RobotConfig("AERO", "aerial", 0.25, 1.20, 8.0, 2.00, 90, 6.0, "#38BDF8")
 
 CONFIGS: Dict[str, RobotConfig] = {c.name: c for c in (TERRA, SERPENT, AERO)}
 
+# What is ACTUALLY simulated in Webots (verified hardware). CONFIGS above is the original design /
+# offline-sim reference. TERRA = Surveyor SRV-1: ~0.12 x 0.08 m, so footprint radius = half-diagonal
+# 0.07 + 0.05 safety margin; lidar sits at z = 0.10 m; cruise speed limited for stable physics.
+TERRA_LIVE = RobotConfig("TERRA", "ground", 0.12, 0.40, 6.0, 0.10, 90, 4.0, "#FF6B2C")
+# SERPENT = compact custom body (0.20 x 0.10 m), same controller as TERRA.
+SERPENT_LIVE = RobotConfig("SERPENT", "ground", 0.10, 0.35, 4.0, 0.07, 90, 3.0, "#14B8A6")
+LIVE_CONFIGS: Dict[str, RobotConfig] = {"TERRA": TERRA_LIVE, "SERPENT": SERPENT_LIVE}
+
+
+def live_config(name: str) -> RobotConfig:
+    """Config used by the mission server: live (Webots-verified) if available, else design reference."""
+    return LIVE_CONFIGS.get(name) or CONFIGS[name]
+
 # Robot states (finite state machine used by controller, server and dashboard)
-STATES = ("IDLE", "EXPLORING", "INSPECTING", "STUCK", "FAILED", "RECOVERING")
+STATES = ("SEARCHING", "ASSISTING", "IDLE", "EXPLORING", "INSPECTING", "STUCK", "FAILED", "RECOVERING")
 
 
 def _msg(kind: str, **fields: Any) -> Dict[str, Any]:

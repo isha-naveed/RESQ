@@ -27,3 +27,11 @@ build/
 # OS files
 .DS_Store
 Thumbs.db
+# RESQ runtime data and backups
+logs/
+*.backup
+
+# Temporary Webots test artifacts
+worlds/*.wbproj
+worlds/.resq_*.jpg
+worlds/resq_terra_test.wbt

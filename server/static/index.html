@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RESQ Command Center</title>
+<style>
+:root{--bg:#070b14;--panel:#0f1626;--panel2:#141d31;--line:#1f2b45;--text:#e8eefb;--mut:#8292b3;--accent:#38bdf8;--ok:#34d399;--warn:#fbbf24;--bad:#fb5a5a}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;color:var(--text);font:14px "Segoe UI",system-ui,sans-serif;background:radial-gradient(1200px 500px at 20% -10%,#13213f 0,transparent 60%),var(--bg)}
+header{display:flex;flex-wrap:wrap;align-items:center;gap:14px;padding:12px 18px;border-bottom:1px solid var(--line);background:rgba(10,15,28,.85)}
+.logo{width:40px;height:40px;border-radius:10px;background:linear-gradient(135deg,#fb5a5a,#f59e0b);display:grid;place-items:center}
+h1{margin:0;font-size:20px;letter-spacing:.22em}.sub{color:var(--mut);font-size:11px;letter-spacing:.14em;text-transform:uppercase}
+.pill{margin-left:auto;display:flex;align-items:center;gap:8px;border:1px solid currentColor;border-radius:99px;padding:6px 14px;font-weight:700;letter-spacing:.1em;font-size:12px}
+.pill i{width:9px;height:9px;border-radius:50%;background:currentColor;animation:pulse 1.4s infinite}
+@keyframes pulse{50%{opacity:.25}}
+button{font:inherit;cursor:pointer;color:var(--text);background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:6px 12px;transition:.15s}
+button:hover{border-color:var(--accent)}button.primary{background:#0369a1;border-color:#0ea5e9;font-weight:600}button.danger:hover{border-color:var(--bad);color:var(--bad)}
+#alert{display:none;margin:12px 18px 0;padding:11px 16px;border-radius:10px;border:1px solid var(--bad);background:linear-gradient(90deg,#4a1016,#24101a);font-weight:700;letter-spacing:.08em;animation:pulse 1.1s 4}
+.kpis{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;padding:14px 18px 0}
+.card{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:14px;padding:12px 14px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.kpi b{display:block;font:700 28px/1.2 "Segoe UI",system-ui;font-variant-numeric:tabular-nums}.kpi span{color:var(--mut);font-size:11px;letter-spacing:.13em;text-transform:uppercase}
+.bar{height:5px;border-radius:9px;background:#0a0f1d;margin-top:6px;overflow:hidden}.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--ok));transition:width .5s}
+main{display:grid;grid-template-columns:minmax(0,1fr) 390px;gap:14px;padding:14px 18px 20px;align-items:start}
+@media(max-width:1000px){main{grid-template-columns:1fr}.kpis{grid-template-columns:repeat(2,1fr)}}
+h2{margin:0 0 8px;font-size:11px;letter-spacing:.16em;color:var(--mut);text-transform:uppercase;display:flex;justify-content:space-between;align-items:center;gap:8px}
+h2 button{padding:2px 9px;font-size:12px}
+canvas{width:100%;display:block;border-radius:10px;background:#050912;cursor:grab;touch-action:none}
+.legend{display:flex;flex-wrap:wrap;gap:14px;margin-top:10px;color:var(--mut);font-size:12px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.stack{display:grid;gap:14px}
+.robot{border:1px solid var(--line);border-left:3px solid var(--c);border-radius:10px;padding:9px 11px;margin-bottom:8px;background:#0b1220}
+.line{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.tag{font-size:11px;font-weight:700;letter-spacing:.07em;border-radius:6px;padding:2px 8px;border:1px solid currentColor;white-space:nowrap}
+.meta{color:var(--mut);font-size:12px;margin-top:4px}
+.victim>div:first-child{flex:1;min-width:0}
+.victim{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--line)}
+#log{max-height:270px;overflow:auto}
+.ev{border-left:2px solid var(--line);padding:3px 0 7px 12px;position:relative;font-size:12.5px}
+.ev:before{content:"";position:absolute;left:-5px;top:7px;width:8px;height:8px;border-radius:50%;background:var(--d,#64748b)}
+.ev time{color:var(--mut);margin-right:8px;font-variant-numeric:tabular-nums}
+#done{display:none;border-color:var(--ok);background:linear-gradient(135deg,#0c3b2c,#0f1626)}
+#done .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:6px}#done b{font-size:20px;display:block}
+</style></head><body>
+<header>
+  <div class="logo"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M12 4v16M4 12h16"/><circle cx="12" cy="12" r="10"/></svg></div>
+  <div><h1>RESQ</h1><div class="sub">Multi-robot disaster response · Command center</div></div>
+  <div class="pill" id="status"><i></i><span>CONNECTING</span></div>
+  <button id="start" class="primary">▶ Start mission</button>
+</header>
+<div id="alert"></div>
+<section class="kpis">
+  <div class="card kpi"><span>Area mapped</span><b id="cov">–</b><div class="bar"><i id="covbar"></i></div></div>
+  <div class="card kpi"><span>Victims detected</span><b id="vd">0</b></div>
+  <div class="card kpi"><span>Victims confirmed</span><b id="vc">0</b></div>
+  <div class="card kpi"><span>Victims rescued</span><b id="vr">0</b></div>
+  <div class="card kpi"><span>Mission time (sim)</span><b id="t">00:00</b></div>
+  <div class="card kpi"><span>Robots operational</span><b id="ro">–</b></div>
+</section>
+<main>
+  <div class="card">
+    <h2>Live operational map <span><button id="zin">＋</button> <button id="zout">－</button> <button id="zfit">Fit</button></span></h2>
+    <canvas id="c"></canvas>
+    <div class="legend">
+      <span><i style="background:#17304d"></i>Explored</span><span><i style="background:#050912;border:1px solid #334"></i>Unknown</span>
+      <span><i style="background:#9fe3ff"></i>Obstacle (LiDAR)</span><span><i style="background:#b4343c"></i>Hazard zone (known)</span>
+      <span><i style="background:#0f9f8f"></i>Low opening: SERPENT only</span><span>Drag to pan · scroll to zoom</span>
+    </div>
+  </div>
+  <div class="stack">
+    <div class="card" id="done"><h2>Mission complete</h2><div class="grid" id="summary"></div></div>
+    <div class="card"><h2>Robots</h2><div id="robots"><div class="meta">waiting for robots…</div></div></div>
+    <div class="card"><h2>Victims</h2><div id="victims"><div class="meta">none detected yet</div></div></div>
+    <div class="card"><h2>Mission timeline <button id="all">Show all</button></h2><div id="log"></div></div>
+  </div>
+</main>
+<script>
+const $=id=>document.getElementById(id),cv=$('c'),ctx=cv.getContext('2d');
+const VC={DETECTED:'#fb5a5a',ASSIGNED:'#fbbf24',EN_ROUTE:'#fb923c',REACHED:'#a78bfa',CONFIRMED:'#38bdf8',RESCUED:'#34d399'};
+const ROLE={TERRA:'Tracked ground explorer',SERPENT:'Narrow-space inspector',AERO:'Aerial overview'};
+let S=null,zoom=1,pan=[0,0],drag=null,showAll=false,seen=new Map(),lastStamp=0,robotsHtml='';
+const mmss=s=>String(Math.floor(s/60)).padStart(2,'0')+':'+String(Math.floor(s%60)).padStart(2,'0');
+
+function draw(){
+  const s=S;if(!s)return;
+  const H=s.map.length,W=s.map[0].length,cw=cv.clientWidth,ch=cw*H/W,dpr=devicePixelRatio||1;
+  if(cv.width!==Math.round(cw*dpr)){cv.width=Math.round(cw*dpr);cv.height=Math.round(ch*dpr);}
+  ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,cw,ch);
+  ctx.translate(pan[0],pan[1]);ctx.scale(zoom,zoom);
+  const k=cw/W,P=(x,y)=>[x/s.res*k,ch-y/s.res*k],cell=(x,y)=>ctx.fillRect(x*k,(H-1-y)*k,k+.4,k+.4);
+  ctx.strokeStyle='rgba(90,130,190,.13)';ctx.lineWidth=1/zoom;ctx.beginPath();
+  for(let x=0;x<=W;x+=10){ctx.moveTo(x*k,0);ctx.lineTo(x*k,ch);}for(let y=0;y<=H;y+=10){ctx.moveTo(0,ch-y*k);ctx.lineTo(cw,ch-y*k);}ctx.stroke();
+  for(let y=0;y<H;y++)for(let x=0;x<W;x++){const c=s.map[y][x];if(c==='u')continue;ctx.fillStyle=c==='#'?'#9fe3ff':c==='a'?'#123047':'#17304d';cell(x,y);}
+  ctx.fillStyle='rgba(220,60,70,.5)';for(const [x,y] of s.danger)cell(x,y);
+  ctx.fillStyle='rgba(15,190,170,.65)';for(const [x,y] of s.crawl)cell(x,y);
+  ctx.fillStyle='rgba(130,146,179,.8)';ctx.font='10px system-ui';
+  for(let m=0;m<=20;m+=5)ctx.fillText(m+' m',m/s.res*k+2,ch-3);
+  const pulse=(performance.now()/900)%1;
+  for(const r of s.robots){
+    const [x,y]=P(r.pose[0],r.pose[1]),col=r.state==='FAILED'?'#fb5a5a':r.color;
+    if(r.path&&r.path.length){ctx.strokeStyle=col;ctx.lineWidth=2/zoom;ctx.setLineDash([6,5]);ctx.lineDashOffset=-performance.now()/60;
+      ctx.beginPath();ctx.moveTo(x,y);for(const p of r.path)ctx.lineTo(...P(p[0],p[1]));ctx.stroke();ctx.setLineDash([]);
+      const [gx,gy]=P(...r.path[r.path.length-1]);ctx.beginPath();ctx.arc(gx,gy,5,0,7);ctx.stroke();}
+    ctx.save();ctx.translate(x,y);
+    ctx.fillStyle=col+'33';ctx.beginPath();ctx.arc(0,0,14+6*pulse,0,7);ctx.fill();
+    ctx.shadowColor=col;ctx.shadowBlur=12;ctx.fillStyle=col;
+    if(r.name==='AERO'){ctx.strokeStyle=col;ctx.lineWidth=2.5;ctx.beginPath();ctx.moveTo(-8,-8);ctx.lineTo(8,8);ctx.moveTo(8,-8);ctx.lineTo(-8,8);ctx.stroke();
+      for(const [a,b] of [[-8,-8],[8,8],[8,-8],[-8,8]]){ctx.beginPath();ctx.arc(a,b,4,0,7);ctx.fill();}}
+    else{ctx.rotate(-r.pose[2]);ctx.beginPath();ctx.moveTo(12,0);ctx.lineTo(-8,8);ctx.lineTo(-4,0);ctx.lineTo(-8,-8);ctx.closePath();ctx.fill();}
+    ctx.restore();label(r.name,x+13,y-12,col);
+  }
+  for(const v of s.victims){
+    const [x,y]=P(v.x,v.y),col=VC[v.state];
+    ctx.strokeStyle=col;ctx.lineWidth=2;ctx.fillStyle='#08101e';ctx.beginPath();ctx.arc(x,y,11,0,7);ctx.fill();ctx.stroke();
+    if(v.state!=='RESCUED'){ctx.beginPath();ctx.arc(x,y,11+12*pulse,0,7);ctx.globalAlpha=1-pulse;ctx.stroke();ctx.globalAlpha=1;}
+    ctx.fillStyle=col;ctx.beginPath();ctx.arc(x,y-4,3,0,7);ctx.fill();ctx.beginPath();ctx.arc(x,y+6,6,Math.PI,0);ctx.fill();
+    label('V'+v.id,x+13,y+17,col);
+  }
+}
+function label(text,x,y,col){ctx.font='700 11px system-ui';const w=ctx.measureText(text).width;ctx.fillStyle='rgba(5,9,18,.82)';ctx.fillRect(x-4,y-11,w+8,15);ctx.fillStyle=col;ctx.fillText(text,x,y);}
+
+function ui(){
+  const s=S,ok=s.victims.filter(v=>v.confirmed_by).length,res=s.victims.filter(v=>v.state==='RESCUED').length,failed=s.robots.filter(r=>r.state==='FAILED').length;
+  const [name,col]=s.status==='COMPLETE'?['MISSION COMPLETE','var(--ok)']:s.status==='INCOMPLETE'?[`MISSION INCOMPLETE — ${s.pending} VICTIM${s.pending>1?'S':''} PENDING`,'var(--bad)']:s.started?['RESPONSE ACTIVE','var(--warn)']:['STANDBY','var(--accent)'];
+  $('status').style.color=col;$('status').lastElementChild.textContent=name;
+  $('start').style.display=s.started?'none':'';
+  $('cov').textContent=(s.coverage*100).toFixed(1)+'%';$('covbar').style.width=(s.coverage*100)+'%';
+  $('vd').textContent=s.victims.length+' / '+s.expected;$('vc').textContent=ok+' / '+s.expected;$('vr').textContent=res+' / '+s.expected;
+  $('t').textContent=mmss(s.elapsed);$('ro').textContent=s.robots.length?(s.robots.length-failed)+' / '+s.robots.length:'–';
+  const rh=[...s.robots].sort((a,b)=>b.name.localeCompare(a.name)).map(r=>{const bad=r.state==='FAILED';
+    return `<div class="robot" style="--c:${r.color}"><div class="line"><b>${r.name}</b><span class="tag" style="color:${bad?'var(--bad)':r.color}">${r.state}</span></div>
+    <div class="meta">${ROLE[r.name]||''}</div><div class="meta">Position (${r.pose[0].toFixed(1)}, ${r.pose[1].toFixed(1)}) m · travelled ${r.dist} m</div>
+    <div class="line meta"><span>Battery / health: not simulated</span>${r.name!=='AERO'&&!bad?`<button class="danger" data-fail="${r.name}">Inject fault</button>`:''}</div></div>`}).join('');
+  if(rh&&rh!==robotsHtml){$('robots').innerHTML=rh;robotsHtml=rh;}
+  const STEPS=['DETECTED','ASSIGNED','EN_ROUTE','REACHED','CONFIRMED','RESCUED'];
+  const missing=Array.from({length:Math.max(0,s.expected-s.victims.length)},()=>'<div class="victim"><div><b>Person not yet located</b><div class="meta">on the occupancy register</div></div><span class="tag" style="color:var(--mut)">SEARCHING</span></div>').join('');
+  $('victims').innerHTML=s.victims.map(v=>`<div class="victim"><div><b>Victim V${v.id}</b><div class="meta">(${v.x.toFixed(1)}, ${v.y.toFixed(1)}) m · detected by ${v.detected_by} at ${mmss(v.t_detected)}${v.seen_by.length>1?' · also seen by '+v.seen_by.slice(1).join(', '):''}</div><div class="meta">assigned: ${v.assigned_to||'–'} · confirmed: ${v.confirmed_by?v.confirmed_by+' at '+mmss(v.t_confirmed):'–'}</div><div class="bar"><i style="width:${(STEPS.indexOf(v.state)+1)/6*100}%;background:${VC[v.state]}"></i></div></div><span class="tag" style="color:${VC[v.state]}">${v.state.replace('_',' ')}</span></div>`).join('')+missing;
+  const newest=s.events.length?s.events[s.events.length-1].wall:0;
+  if(newest<lastStamp)seen.clear();lastStamp=newest;                 // server was reset
+  for(const e of s.events)seen.set(e.wall+e.text,e);
+  const list=[...seen.values()].slice(-200),C={alert:'var(--bad)',ok:'var(--ok)',warn:'var(--warn)',info:'var(--accent)'};
+  $('log').innerHTML=list.filter(e=>showAll||e.level==='alert'||e.level==='ok'&&!e.text.includes('reached goal')||e.text.includes('assigned')||e.text.includes('INCOMPLETE')||e.text.includes('started')).reverse().slice(0,60)
+    .map(e=>`<div class="ev" style="--d:${C[e.level]}"><time>${mmss(e.t)}</time>${e.text}</div>`).join('');
+  const quake=[...list].reverse().find(e=>e.disaster);
+  if(quake&&s.t-quake.t<9){$('alert').style.display='block';$('alert').textContent='⚠ '+quake.text;}else $('alert').style.display='none';
+  $('done').style.display=s.status==='COMPLETE'?'block':'none';
+  if(s.complete)$('summary').innerHTML=[['Area mapped',(s.coverage*100).toFixed(1)+'%'],['Victims rescued',res+' / '+s.expected],['Mission time',mmss(s.elapsed)],['Distance driven/flown',s.robots.reduce((a,r)=>a+r.dist,0).toFixed(0)+' m']].map(([a,b])=>`<div><span class="meta">${a}</span><b>${b}</b></div>`).join('');
+}
+function setZoom(f,cx=cv.clientWidth/2,cy=cv.clientHeight/2){const z=Math.min(5,Math.max(1,zoom*f));pan=[cx-(cx-pan[0])*z/zoom,cy-(cy-pan[1])*z/zoom];zoom=z;if(z===1)pan=[0,0];}
+$('zin').onclick=()=>setZoom(1.4);$('zout').onclick=()=>setZoom(1/1.4);$('zfit').onclick=()=>{zoom=1;pan=[0,0]};
+cv.onwheel=e=>{e.preventDefault();setZoom(e.deltaY<0?1.15:1/1.15,e.offsetX,e.offsetY)};
+cv.onpointerdown=e=>{drag=[e.clientX-pan[0],e.clientY-pan[1]];cv.setPointerCapture(e.pointerId)};
+cv.onpointermove=e=>{if(drag&&zoom>1)pan=[e.clientX-drag[0],e.clientY-drag[1]]};cv.onpointerup=()=>drag=null;
+$('start').onclick=()=>fetch('/mission/start',{method:'POST'});
+$('all').onclick=()=>{showAll=!showAll;$('all').textContent=showAll?'Key events':'Show all';if(S)ui()};
+$('robots').onpointerdown=e=>{const n=e.target.dataset.fail;if(n)fetch('/robot/'+n+'/fail',{method:'POST'})};
+async function tick(){try{const r=await fetch('/state');S=await r.json();ui();}catch(e){$('status').style.color='var(--bad)';$('status').lastElementChild.textContent='SERVER OFFLINE';}setTimeout(tick,500);}
+(function frame(){draw();requestAnimationFrame(frame)})();
+tick();
+</script></body></html>

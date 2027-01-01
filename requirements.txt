@@ -1,4 +1,8 @@
 numpy>=1.26
 matplotlib>=3.8
 pytest>=8.0
-# added in the next steps: opencv-python, fastapi, uvicorn[standard], websockets
+fastapi>=0.110
+uvicorn[standard]>=0.27
+websockets>=12.0
+requests>=2.31
+# later batches: opencv-python (victim detection)

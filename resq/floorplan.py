@@ -18,8 +18,8 @@ from typing import Dict, List, Tuple
 import numpy as np
 
 # ground-truth class codes
-FREE, WALL, RUBBLE, DANGER, BASE = 0, 1, 2, 3, 4
-CLASS_NAMES = {FREE: "free", WALL: "wall", RUBBLE: "rubble", DANGER: "danger", BASE: "base"}
+FREE, WALL, RUBBLE, DANGER, BASE, CRAWL = 0, 1, 2, 3, 4, 5
+CLASS_NAMES = {FREE: "free", WALL: "wall", RUBBLE: "rubble", DANGER: "danger", BASE: "base", CRAWL: "crawl"}
 WALL_H = 2.4
 
 
@@ -57,8 +57,15 @@ class FloorPlan:
         k = int(round(self.cell / res))
         up = lambda m: np.kron(m.astype(np.uint8), np.ones((k, k), dtype=np.uint8)).astype(bool)
         wall = up(self.classes == WALL)
+        for iy, ix in zip(*np.nonzero(self.classes == CRAWL)):        # side blocks, 0.3 m opening
+            wall[iy * k, ix * k:(ix + 1) * k] = True
+            wall[(iy + 1) * k - 1, ix * k:(ix + 1) * k] = True
         rub = up(self.classes == RUBBLE)
         return wall | rub, wall, ~(wall | rub)
+
+    def crawl_fine(self, res: float = 0.1) -> np.ndarray:
+        k = int(round(self.cell / res))
+        return np.kron((self.classes == CRAWL).astype(np.uint8), np.ones((k, k), dtype=np.uint8)).astype(bool)
 
     def danger_fine(self, res: float = 0.1) -> np.ndarray:
         k = int(round(self.cell / res))
@@ -107,6 +114,8 @@ def parse(text: str, cell: float = 0.5) -> FloorPlan:
             elif ch == "B":
                 classes[iy, ix] = BASE
                 bases.append(((ix + 0.5) * cell, (iy + 0.5) * cell))
+            elif ch == "N":
+                classes[iy, ix] = CRAWL
             elif ch.isdigit():
                 victims.append({"id": int(ch), "x": (ix + 0.5) * cell, "y": (iy + 0.5) * cell})
             elif ch != ".":
@@ -155,16 +164,46 @@ def _box_solid(name, x, y, z, sx, sy, sz, rgb, rot=(0, 0, 1, 0), roughness=0.95,
     )
 
 
+def terra_node(x: float, y: float, yaw: float = 0.0, controller: str = "terra_sensor_check",
+               n_beams: int = 90, lidar_range: float = 6.0, supervisor: bool = True) -> str:
+    """Surveyor SRV-1 (local PROTO) + Lidar/GPS/Compass in its extensionSlot.
+
+    Robot frame (verified in Webots): x forward, y left, z up. The Surveyor is ~0.12 m long, so the
+    sensors sit just above its body (top at ~0.07 m, antenna to ~0.082 m). supervisor TRUE is used
+    ONLY for ground-truth logging/verification, never for control.
+    """
+    fov = 6.28318  # must be <= 2*pi (6.2831853) or Webots rejects it
+    return (
+        f'DEF TERRA SurveyorSrv1 {{\n  translation {x:.3f} {y:.3f} 0\n  rotation 0 0 1 {yaw:.4f}\n'
+        f'  name "TERRA"\n  controller "{controller}"\n  supervisor {"TRUE" if supervisor else "FALSE"}\n  extensionSlot [\n'
+        f'    GPS {{ translation 0 0 0.09 name "gps" }}\n'
+        f'    Compass {{ translation 0 0 0.09 name "compass" }}\n'
+        f'    Lidar {{ translation 0 0 0.10 name "lidar" horizontalResolution {n_beams} fieldOfView {fov}\n'
+        f'      numberOfLayers 1 minRange 0.05 maxRange {lidar_range:.1f} }}\n'
+        f'  ]\n}}\n'
+    )
+
+
+TOP_DOWN_VIEWPOINT = ('Viewpoint {\n  orientation 0.000851875599595093 0.9999992563333879 -0.0008727202493566652 '
+                      '1.5432998954065962\n  position 8.51 6.00 34.05\n}\n')
+
+
 def to_wbt(plan: FloorPlan, version: str = "R2025a", seed: int = 1, fog: bool = True,
-           shadows: bool = False) -> str:
+           shadows: bool = False, terra: bool = False, controller: str = "terra_sensor_check",
+           protos_dir: str = "../protos", supervisor: bool = True) -> str:
+    """terra=True adds the Surveyor-based TERRA (with sensors) at the first spawn point."""
     rng = random.Random(seed)
     cs = plan.cell
     out: List[str] = [f"#VRML_SIM {version} utf8\n"]
+    if terra:
+        out.append(f'EXTERNPROTO "{protos_dir}/SurveyorSrv1.proto"\n')
     cx, cy = plan.width_m / 2, plan.height_m / 2
+    viewpoint = (TOP_DOWN_VIEWPOINT if terra else
+                 f'Viewpoint {{\n  orientation 1 0 0 0.9\n  position {cx:.2f} {cy - 17:.2f} 14\n}}\n')
     out.append(
         'WorldInfo {\n  title "RESQ - earthquake-damaged building"\n  basicTimeStep 32\n'
         '  coordinateSystem "ENU"\n}\n'
-        f'Viewpoint {{\n  orientation 1 0 0 0.9\n  position {cx:.2f} {cy - 17:.2f} 14\n}}\n'
+        + viewpoint +
         'Background {\n  skyColor [ 0.03 0.04 0.07 ]\n}\n'
     )
     if fog:
@@ -230,6 +269,9 @@ def to_wbt(plan: FloorPlan, version: str = "R2025a", seed: int = 1, fog: bool = 
     for lx, ly in lights:
         out.append(f'PointLight {{\n  location {lx:.2f} {ly:.2f} 2.1\n  color 1 0.55 0.38\n  intensity 0.7\n'
                    f'  radius 8\n  castShadows FALSE\n}}\n')
+    if terra:
+        sx, sy = plan.spawn_points(1)[0]
+        out.append(terra_node(sx, sy, 0.0, controller, supervisor=supervisor))
     return "\n".join(out)
 
 
@@ -242,10 +284,14 @@ def main():
     ap.add_argument("--seed", type=int, default=1)
     ap.add_argument("--no-fog", action="store_true")
     ap.add_argument("--shadows", action="store_true")
+    ap.add_argument("--terra", action="store_true", help="add the Surveyor-based TERRA with Lidar/GPS/Compass")
+    ap.add_argument("--controller", default="terra_sensor_check", help="controller name for TERRA")
+    ap.add_argument("--no-supervisor", action="store_true", help="TERRA without supervisor rights (production)")
     a = ap.parse_args()
     plan = load(a.plan)
     with open(a.out, "w", encoding="utf-8") as f:
-        f.write(to_wbt(plan, a.webots_version, a.seed, not a.no_fog, a.shadows))
+        f.write(to_wbt(plan, a.webots_version, a.seed, not a.no_fog, a.shadows, a.terra, a.controller,
+                          supervisor=not a.no_supervisor))
     with open(a.gt, "w", encoding="utf-8") as f:
         json.dump(plan.ground_truth(), f)
     print(f"wrote {a.out} and {a.gt}  ({plan.width_m:.0f} m x {plan.height_m:.0f} m, {len(plan.victims)} victims)")
